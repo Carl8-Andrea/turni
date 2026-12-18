@@ -96,6 +96,19 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 .row button:disabled{opacity:.4}
 .modtag{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:14px;font-weight:600}
 .modtag button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #fff;background:rgb(0 0 0 / .3);color:#fff;font-weight:600}
+#svil{margin-top:12px;padding:14px;border-radius:16px;background:var(--card)}
+#svil[hidden]{display:none}
+#svil h2{margin:0 0 10px}
+#svil p{margin:0;font-size:15px;color:var(--soft)}
+#svil p.warn{color:var(--ink);font-weight:600}
+.part{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center}
+.vett{align-self:stretch;display:grid;place-content:center;text-align:center;padding:8px 4px;border-radius:10px;background:var(--or);color:#fff;font:700 24px/1 "Barlow Condensed",sans-serif}
+.vett small{display:block;font:600 13px/1.3 Barlow,sans-serif}
+.vett.disp{background:var(--line);color:var(--ink);font:600 13px/1.2 Barlow,sans-serif}
+.pt{font:700 21px/1.3 "Barlow Condensed",sans-serif}
+.pt span{font-weight:600;font-size:18px}
+.gap{margin:6px 0 6px 37px;padding:3px 0 3px 51px;border-left:2px dashed var(--soft);font-size:14px;color:var(--soft)}
+#svil .tot{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
 .str{display:inline-block;background:#ffd400;color:#111;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;text-shadow:none;vertical-align:middle}
 </style>
 </head>
@@ -107,6 +120,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
   </header>
   <div id="msg" role="status"></div>
   <section id="hero" class="hero" aria-live="polite"></section>
+  <section id="svil" aria-live="polite" hidden></section>
   <button class="smsbtn" id="smsopen" type="button">Modifica un turno incollando l'SMS</button>
   <form id="smsbox" hidden>
     <label for="sms">Incolla qui il testo dell'SMS</label>
@@ -122,7 +136,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
     <p class="note" style="margin:4px 0 10px">Scrivi cosa significano le sigle dei giorni senza servizio. Restano salvate.</p>
     <div id="legend"></div>
   </details>
-  <p class="note" id="store">I turni restano salvati solo su questo telefono e non vengono inviati a nessuno. Se cancelli i dati del browser devi ricaricare il PDF. Ogni mese tocca «Carica PDF» e scegli la nuova preconoscenza: i giorni nuovi si aggiungono, quelli già presenti si aggiornano.</p>
+  <p class="note" id="store">I turni restano salvati solo su questo telefono e non vengono inviati a nessuno. Se cancelli i dati del browser devi ricaricare il PDF. Ogni mese tocca «Carica PDF» e scegli la nuova preconoscenza: i giorni nuovi si aggiungono, quelli già presenti si aggiornano. Con lo stesso pulsante puoi caricare anche il PDF degli orari del deposito, per vedere vetture, riprese e pause di ogni turno: va ricaricato quando cambiano gli orari.</p>
 </div>
 
 <script>
@@ -225,6 +239,86 @@ function heroHTML(k){
   return ['none',nav+`<div class="sign"><div class="big" style="font-size:32px">Riga vuota</div></div>`];
 }
 
+// ---- sviluppo del turno, dal PDF degli orari del deposito ----
+// orari = [{chiave: [guida, ore, [[servizio, inizio, luogo, dir, fine, luogo], ...]]}], dal più recente
+// chiave = deposito|tipo di giorno|versione|linea|turno
+let orari=[];
+try{const x=JSON.parse(localStorage.getItem('turni.orari')||'null');if(Array.isArray(x))orari=x}catch{}
+const RIGA=/(?:(\w{1,3}) (\d{3}) )?(disposizione|\w{1,4} ?\/ ?\d{1,3}) (\d\d\.\d\d) (\w{4}) ([AR-]) (\d\d\.\d\d) (\w{4})(?: .*?(\d\d\.\d\d) (\d\d\.\d\d))?/;
+function leggiTurni(items,out,stato){     // items: {x,y,s} con y verso il basso
+  const heads=items.filter(i=>/^Pag\./.test(i.s)).map(i=>i.x).sort((a,b)=>a-b);
+  heads.forEach((hx,h)=>{
+    const L=righe(items.filter(i=>i.x>=hx-6&&i.x<(heads[h+1]??1e9)-6));
+    const tit=L.find(l=>/^Pag\./.test(l))||'',m=/DEPOSITO (.+?) - gruppo \w+ - (.+?) - Versione (\w+)/.exec(tit);
+    if(!m)return;
+    // un turno può continuare nella colonna "Segue"; altrimenti lo stesso numero è un altro turno (63 e 63B)
+    let continua=/Segue/.test(tit)?stato.ultimo:'',cur=out[continua]||null;
+    for(const l of L){
+      const q=RIGA.exec(l);if(!q)continue;
+      if(q[2]){
+        const base=[m[1],m[2],m[3],q[1],q[2]].join('|');
+        let key=base;
+        if(!(continua&&continua.startsWith(base)))for(let n=2;out[key];n++)key=base+'|'+n;else key=continua;
+        cur=out[key]??=[q[9]||'',q[10]||'',[]];stato.ultimo=key;
+      }
+      continua='';
+      if(cur)cur[2].push([q[3].replace(/ /g,''),q[4],q[5],q[6],q[7],q[8]]);
+    }
+  });
+}
+function righe(items){
+  const rows=[];
+  for(const i of [...items].sort((a,b)=>a.y-b.y)){const r=rows[rows.length-1];if(r&&Math.abs(r.y-i.y)<3)r.i.push(i);else rows.push({y:i.y,i:[i]})}
+  return rows.map(r=>r.i.sort((a,b)=>a.x-b.x).map(i=>i.s).join(' ').replace(/\s+/g,' '));
+}
+const noZero=l=>l.replace(/^0+(?=.)/,'');
+const ora=s=>pad(+s.slice(0,2)%24)+'.'+s.slice(2);
+const tipoGiorno=t=>/SAB/.test(t)?'2':/FEST/.test(t)?'3':'1';
+function sviluppo(r,k){
+  if(!orari.length)return {stato:'vuoto'};
+  const [giorno,ver]=r.orario?r.orario.split(' '):['',''];
+  let altra='',diverso=null;
+  for(const set of orari){
+    const c=Object.entries(set).map(([key,v])=>{const [dep,tipo,vers,linea,turno]=key.split('|');return {dep,tipo:tipoGiorno(tipo),vers,linea,turno,v}})
+      .filter(o=>o.turno===r.turno&&(!STAB[r.stab]||o.dep===STAB[r.stab].toUpperCase())
+        &&(noZero(o.linea)===noZero(r.linea)||o.v[2].some(p=>noZero(p[0].split('/')[0])===noZero(r.linea)))
+        &&(!giorno||o.tipo===giorno));
+    const stessa=c.filter(o=>!ver||o.vers===ver);
+    const ok=stessa.filter(o=>o.v[2][0][1]===ora(r.ini)&&o.v[2][o.v[2].length-1][4]===ora(r.fin));
+    if(ok.length){
+      const g=fromKey(k).getDay(),pref=g===0?'3':g===6?'2':'1';
+      const voto=o=>(o.tipo===pref?2:0)+(noZero(o.v[2][0][0].split('/')[0])===noZero(r.linea)?1:0);
+      return {stato:'ok',t:ok.sort((a,b)=>voto(b)-voto(a))[0].v};
+    }
+    if(stessa.length)diverso??=stessa[0];else if(c.length)altra=altra||c[0].vers;
+  }
+  if(diverso)return {stato:'diverso',t:diverso.v};
+  return altra?{stato:'versione',ver,altra}:{stato:'manca'};
+}
+const minuti=s=>+s.slice(0,2)*60+ +s.slice(3);
+const durata=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+pad(m%60):'');
+const durPunto=s=>+s.slice(0,2)+' h '+s.slice(3);
+function svilHTML(r,k){
+  const x=sviluppo(r,k),tit='<h2>Sviluppo del turno</h2>';
+  if(x.stato==='vuoto')return tit+'<p>Per vedere vetture, riprese e pause carica il PDF degli orari del deposito con «Carica PDF».</p>';
+  if(x.stato==='versione')return tit+`<p class="warn">Il PDF degli orari caricato non è quello giusto per questo giorno: il turno è della versione ${esc(x.ver)}, il PDF ha la ${esc(x.altra)}. Carica gli orari aggiornati.</p>`;
+  if(x.stato==='diverso')return tit+`<p class="warn">Nel PDF degli orari questo turno va dalle ${esc(x.t[2][0][1].replace('.',':'))} alle ${esc(x.t[2][x.t[2].length-1][4].replace('.',':'))}: non coincide con il tuo. Gli orari potrebbero essere cambiati.</p>`;
+  if(x.stato==='manca')return tit+'<p>Questo turno non è nel PDF degli orari caricato.</p>';
+  let prec=null,gg=0,html=tit;
+  const avanza=s=>{let m=minuti(s)+gg*1440;if(prec!==null&&m<prec){gg++;m+=1440}return m};
+  const segno=()=>gg?'<sup>+1</sup>':'';
+  for(const [serv,ini,l1,dir,fin,l2] of x.t[2]){
+    const a=avanza(ini);
+    if(prec!==null&&a>prec)html+=`<div class="gap">Pausa di ${durata(a-prec)}</div>`;
+    else if(prec!==null)html+='<div style="height:8px"></div>';
+    const s1=segno();prec=a;prec=avanza(fin);const s2=segno();
+    const [li,ve]=serv.split('/');
+    html+=`<div class="part">${ve?`<div class="vett">${esc(li)}<small>vettura ${esc(ve)}</small></div>`:'<div class="vett disp">A disposi&shy;zione</div>'}
+      <div class="pt">${esc(ini.replace('.',':'))}${s1} <span>${esc(locName(l1,dir==='-'?'':dir))}</span><br>${esc(fin.replace('.',':'))}${s2} <span>${esc(l2)}</span></div></div>`;
+  }
+  return html+(x.t[0]?`<p class="tot">Guida netta ${esc(durPunto(x.t[0]))} · ore di servizio ${esc(durPunto(x.t[1]))}</p>`:'');
+}
+
 function chip(r){
   if(!r) return ['none','–'];
   if(r.kind==='srv') return ['',r.linea];
@@ -246,6 +340,7 @@ function render(){
   if($('prev')){$('prev').onclick=()=>move(-1);$('nxt').onclick=()=>move(1)}
   $('next').hidden=!Object.keys(days).length&&!Object.keys(mods).length;
   if($('undo'))$('undo').onclick=()=>removeMod(sel);
+  const rs=rowOf(sel),sv=$('svil');sv.hidden=!(rs&&rs.kind==='srv');sv.innerHTML=sv.hidden?'':svilHTML(rs,sel);
   // domani rispetto al giorno mostrato
   const nk=keyOf(new Date(fromKey(sel).getTime()+36e5*30));
   const nr=rowOf(nk);const [nc,nt]=chip(nr);const [d1,d2]=desc(nr);const nd=fromKey(nk);
@@ -289,29 +384,38 @@ function loadPdfjs(){
     s.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js';ok(pdfjsLib)};
     s.onerror=()=>{pdfReady=null;ko(new Error('lettore PDF non raggiungibile'))};document.head.appendChild(s)});
 }
-async function pdfToLines(file){
+async function leggiPdf(file){
   const lib=await loadPdfjs();
   const pdf=await lib.getDocument({isEvalSupported:false,data:new Uint8Array(await file.arrayBuffer())}).promise;
-  const out=[];
-  for(let p=1;p<=pdf.numPages;p++){
-    const page=await pdf.getPage(p);const tc=await page.getTextContent();
-    const rows=[];
-    for(const it of tc.items){const s=it.str.trim();if(!s)continue;const x=it.transform[4],y=it.transform[5];
-      let r=rows.find(r=>Math.abs(r.y-y)<3);if(!r)rows.push(r={y,items:[]});r.items.push({x,s})}
-    rows.sort((a,b)=>b.y-a.y);
-    for(const r of rows)out.push(r.items.sort((a,b)=>a.x-b.x).map(i=>i.s).join(' '));
-  }
-  return out.join('\n');
+  const out=[],turni={},stato={ultimo:''};
+  try{
+    for(let p=1;p<=pdf.numPages;p++){
+      if(pdf.numPages>5&&p%5===1)msg(`Leggo il PDF… pagina ${p} di ${pdf.numPages}`);
+      const page=await pdf.getPage(p),vt=page.getViewport({scale:1}).transform;
+      const items=(await page.getTextContent()).items.filter(i=>i.str.trim()).map(i=>{const m=lib.Util.transform(vt,i.transform);return {x:m[4],y:m[5],s:i.str.trim()}});
+      out.push(...righe(items));leggiTurni(items,turni,stato);page.cleanup();
+    }
+  }finally{pdf.destroy()}
+  return {lines:out.join('\n'),turni};
 }
 $('file').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   msg('Leggo il PDF…');
   try{
-    const found=linesToDays(await pdfToLines(f));
+    const {lines,turni}=await leggiPdf(f),nt=Object.keys(turni).length;
+    if(nt){
+      const nuovo=JSON.stringify(turni);
+      orari=[turni,...orari.filter(o=>JSON.stringify(o)!==nuovo)].slice(0,3);
+      let ok=true;try{localStorage.setItem('turni.orari',JSON.stringify(orari))}catch{ok=false}
+      render();
+      msg(`Caricati gli orari: ${nt} turni.`+(ok?'':' Non sono riuscito a salvarli: alla prossima apertura andranno ricaricati.'),!ok);
+      return;
+    }
+    const found=linesToDays(lines);
     // scarta le righe d'intestazione (es. Data inizio/termine) che hanno una seconda data
     for(const k in found)if(isDate(found[k][2]||''))delete found[k];
     const n=Object.keys(found).length;
-    if(!n){msg('Non ho trovato righe di turno in questo PDF. È la preconoscenza?',true);return}
+    if(!n){msg('Non ho trovato turni in questo PDF. Servono la preconoscenza o gli orari del deposito.',true);return}
     Object.assign(days,found);saveLocal();
     const ks=Object.keys(found).sort();
     sel=(today>=ks[0]&&today<=ks[ks.length-1])?today:ks[0];render();
