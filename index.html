@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I miei turni</title>
+<meta name="description" content="I turni di lavoro giorno per giorno, letti dal PDF della preconoscenza.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1230">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Turni">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#111315,#f1f2f3);--soft:light-dark(#5b6168,#a3a9b0);
+--line:light-dark(#e4e6e9,#2a2e33);--card:light-dark(#f4f5f6,#1b1e22);
+--or:#ff5a1f;--orink:#ffffff;--sky:light-dark(#0a6cff,#5c9dff);--rest:light-dark(#1f8a5b,#46c08a);--ris:light-dark(#7a4fd6,#a989ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 10px}
+h1{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:0}
+.period{color:var(--soft);font-size:14px}
+.upl{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;font-weight:600;font-size:15px}
+.upl input{display:none}
+/* hero */
+.hero{--tint:rgb(5 10 30 / .4);background:linear-gradient(var(--tint),var(--tint)),#0b1230 url(bus.jpg) 62% 60%/cover;color:#fff;border-radius:22px;padding:18px 18px 20px;position:relative;text-shadow:0 1px 3px rgb(0 0 0 / .6)}
+.hero.rest{--tint:rgb(15 90 58 / .72)}.hero.ris{--tint:rgb(70 40 140 / .72)}
+.hero .route{text-shadow:none}
+.hnav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hnav button{width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255 / .2);color:inherit;font-size:22px;line-height:1}
+.hday{text-align:center}
+.hday b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.hday span{font-size:14px;opacity:.85}
+.sign{display:flex;align-items:center;gap:16px;margin:18px 0 6px}
+.route{flex:none;min-width:96px;height:96px;padding:0 10px;border-radius:16px;background:#fff;color:#111;display:grid;place-items:center;font:700 58px/1 "Barlow Condensed",sans-serif}
+.route small{display:block;font:600 12px/1 Barlow,sans-serif;text-align:center;color:#555;margin-bottom:-4px}
+.hero .route.big-r{min-width:132px;height:144px;font-size:84px;border-radius:20px;text-align:center}
+.route .tn{display:block;font:700 22px/1 "Barlow Condensed",sans-serif;color:#333;margin-top:2px}
+.hero.rest .route,.hero.ris .route{font-size:40px}
+.big{font:700 clamp(30px,9vw,44px)/1 "Barlow Condensed",sans-serif;letter-spacing:.5px}
+.big .p1{font-size:18px;vertical-align:super;opacity:.85}
+.sub{font-size:15px;opacity:.9;margin-top:4px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.facts div{background:rgb(0 0 0 / .38);backdrop-filter:blur(2px);border-radius:12px;padding:8px 10px}
+.facts dt{font-size:12px;opacity:.85}
+.facts dd{margin:0;font:700 20px/1.2 "Barlow Condensed",sans-serif}
+.tl{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-bottom:4px}
+.pl{font:600 clamp(18px,5.5vw,24px)/1.1 "Barlow Condensed",sans-serif}
+.todaytag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px}
+/* tomorrow */
+.next{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:var(--card);border:0;width:100%;text-align:left}
+.next .route{min-width:54px;height:54px;font-size:30px;border-radius:10px;background:var(--or);color:#fff}
+.next .route.rest{background:var(--rest);font-size:20px}.next .route.ris{background:var(--ris);font-size:20px}
+.next b{font:700 20px/1.1 "Barlow Condensed",sans-serif}
+.next span{display:block;font-size:14px;color:var(--soft)}
+/* list */
+h2{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:26px 0 8px}
+ol{list-style:none;margin:0;padding:0}
+li button{display:grid;grid-template-columns:52px 56px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:56px;padding:6px 8px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left}
+li.we button{background:var(--card)}
+li.sel button{outline:2px solid var(--or);outline-offset:-2px;border-radius:10px}
+li.past button{opacity:.5}
+.d{font:700 22px/1 "Barlow Condensed",sans-serif}.d small{display:block;font:500 12px/1.2 Barlow,sans-serif;color:var(--soft)}
+.chip{display:grid;place-items:center;height:36px;border-radius:8px;background:var(--or);color:#fff;font:700 20px/1 "Barlow Condensed",sans-serif}
+.chip.rest{background:var(--rest);font-size:15px}.chip.ris{background:var(--ris);font-size:15px}.chip.none{background:var(--line);color:var(--soft)}
+.t{font-weight:600}.t small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.dur{font-size:13px;color:var(--soft);text-align:right}
+.todaymark{color:var(--or);font-weight:700}
+/* legend + footer */
+details{margin:26px 0 10px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.leg{display:grid;grid-template-columns:70px minmax(0,1fr);gap:8px;align-items:center;margin:6px 0}
+.leg input{min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.note{font-size:13px;color:var(--soft);margin:8px 0 40px}
+#msg{min-height:22px;font-size:14px;margin:6px 0;color:var(--soft)}
+#msg.err{color:#d33}
+@media(prefers-reduced-motion:no-preference){.hero{transition:background .25s}}
+.smsbtn{width:100%;min-height:48px;margin-top:12px;border-radius:14px;border:2px dashed var(--soft);background:transparent;font-weight:600}
+#smsbox{margin-top:12px;padding:14px;border-radius:16px;background:var(--card)}
+#smsbox[hidden],.next[hidden],.smsbtn[hidden]{display:none}
+#smsbox label{font-weight:600;display:block;margin-bottom:6px}
+#sms{width:100%;min-height:84px;font:16px/1.4 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);resize:vertical}
+#smsprev{font-size:15px;margin:10px 0;min-height:22px}
+#smsprev.err{color:#d33}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row button{min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;border:2px solid var(--ink);background:transparent}
+.row button.pri{background:var(--or);border-color:var(--or);color:#fff}
+.row button:disabled{opacity:.4}
+.modtag{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:14px;font-weight:600}
+.modtag button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #fff;background:rgb(0 0 0 / .3);color:#fff;font-weight:600}
+.str{display:inline-block;background:#ffd400;color:#111;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;text-shadow:none;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1>I miei turni</h1><div class="period" id="period"></div></div>
+    <label class="upl">Carica PDF<input type="file" id="file" accept="application/pdf,.pdf"></label>
+  </header>
+  <div id="msg" role="status"></div>
+  <section id="hero" class="hero" aria-live="polite"></section>
+  <button class="smsbtn" id="smsopen" type="button">Modifica un turno incollando l'SMS</button>
+  <form id="smsbox" hidden>
+    <label for="sms">Incolla qui il testo dell'SMS</label>
+    <textarea id="sms" rows="3" placeholder="05.12.2026 N B 04N 403 GE 0534 CAIO A 1224 GERB 0650" autocomplete="off" autocapitalize="characters" spellcheck="false"></textarea>
+    <div id="smsprev" aria-live="polite"></div>
+    <div class="row"><button class="pri" id="smssave" type="submit" disabled>Salva modifica</button><button type="button" id="smscancel">Annulla</button></div>
+  </form>
+  <button class="next" id="next" type="button"></button>
+  <h2>Il mese</h2>
+  <ol id="list"></ol>
+  <details>
+    <summary>Legenda delle sigle</summary>
+    <p class="note" style="margin:4px 0 10px">Scrivi cosa significano le sigle dei giorni senza servizio. Restano salvate.</p>
+    <div id="legend"></div>
+  </details>
+  <p class="note" id="store">I turni restano salvati solo su questo telefono e non vengono inviati a nessuno. Se cancelli i dati del browser devi ricaricare il PDF. Ogni mese tocca «Carica PDF» e scegli la nuova preconoscenza: i giorni nuovi si aggiungono, quelli già presenti si aggiornano.</p>
+</div>
+
+<script>
+{
+const DOW=['DOM','LUN','MAR','MER','GIO','VEN','SAB'];
+const DOWL={LUN:'Lunedì',MAR:'Martedì',MER:'Mercoledì',GIO:'Giovedì',VEN:'Venerdì',SAB:'Sabato',DOM:'Domenica'};
+const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const DEFLEG={RP:'Riposo',RIS:'Riserva',SL:'',MP:'',TA:''};
+
+
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const keyOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const fromKey=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const isDate=s=>/^\d{2}\/\d{2}\/\d{4}$/.test(s);
+const toKey=s=>{const[d,m,y]=s.split('/');return y+'-'+m+'-'+d};
+
+// ---- parsing di una riga ----
+function parseRow(tokens){
+  const t=tokens.slice(2);
+  const r={dow:tokens[1]};
+  if(!t.length) return {...r,kind:'none'};
+  if(t[0]==='RIS') return {...r,kind:'ris',code:'RIS',ball:t.slice(1).join(' ')};
+  const tp=[];t.forEach((x,i)=>{if(i>=4&&/^\d{4}$/.test(x))tp.push(i)});
+  if(tp.length<2) return {...r,kind:'abs',code:t.join(' ')};
+  const [a,b,c]=tp, pre=t.slice(0,a);
+  const loc=arr=>({loc:arr[0]||'',dir:/^[AR]$/.test(arr[1]||'')?arr[1]:''});
+  const s1=loc(t.slice(a+1,b)), s2=loc(t.slice(b+1,c??t.length));
+  return {...r,kind:'srv',linea:pre[0],g:pre[1],orario:pre.slice(2,pre.length-3).join(' '),
+    stab:pre[pre.length-3],turno:pre[pre.length-2],cod:pre[pre.length-1],
+    ini:t[a],loc1:s1.loc,dir1:s1.dir,fin:t[b],loc2:s2.loc,dir2:s2.dir,
+    lung:c!=null?t[c]:'',ball:c!=null?t.slice(c+1).join(' '):''};
+}
+const linesToDays=text=>{const o={};for(const ln of text.split('\n')){const tk=ln.trim().split(/\s+/);if(isDate(tk[0])&&DOW.includes(tk[1]))o[toKey(tk[0])]=tk}return o};
+
+const hm=s=>{if(!s)return'';let h=+s.slice(0,2),m=s.slice(2);return pad(h%24)+':'+m};
+const plus1=s=>s&&+s.slice(0,2)>=24;
+const dur=s=>s?(+s.slice(0,2))+' h '+s.slice(2):'';
+const locName=(l,d)=>l+(d?' ('+d+')':'');
+const GMAP={B:'Bus'},STAB={GE:'Gerbido'};
+
+// ---- testo SMS: 05.12.2026 N B 04N 403 GE 2934 CAIO A 2624 GERB 0650 ----
+function parseSms(text){
+  const t=String(text||'').toUpperCase().trim().split(/\s+/).filter(Boolean);
+  if(!t.length) return {error:''};
+  const m=/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})$/.exec(t[0]);
+  if(!m) return {error:'La prima parte deve essere la data, per esempio 05.12.2026.'};
+  const y=m[3].length===2?'20'+m[3]:m[3], key=y+'-'+pad(m[2])+'-'+pad(m[1]);
+  const dd=fromKey(key);
+  if(isNaN(dd)||keyOf(dd)!==key) return {error:'La data non è valida.'};
+  if(!/^[NS]$/.test(t[1]||'')) return {error:'Dopo la data ci vuole N (normale) o S (straordinario).'};
+  const rest=t.slice(2), tp=[];
+  rest.forEach((x,i)=>{if(i>=3&&/^\d{4}$/.test(x))tp.push(i)});
+  if(tp.length<3) return {error:'Mancano orario di inizio, orario di fine o durata (4 cifre ciascuno, es. 0534).'};
+  const [a,b,c]=tp, pre=rest.slice(0,a);
+  if(pre.length<3||pre.length>4) return {error:'Prima dell\'orario di inizio servono linea, turno e stabilimento.'};
+  const [g,linea,turno,stab]=pre.length===4?pre:['',...pre];
+  const loc=arr=>({loc:arr[0]||'',dir:/^[AR]$/.test(arr[1]||'')?arr[1]:''});
+  const s1=loc(rest.slice(a+1,b)), s2=loc(rest.slice(b+1,c));
+  if(!s1.loc||!s2.loc) return {error:'Manca il luogo di inizio o di fine.'};
+  return {key,kind:'srv',mod:true,tipo:t[1],dow:DOW[dd.getDay()],linea,g,turno,stab,orario:'',
+    ini:rest[a],loc1:s1.loc,dir1:s1.dir,fin:rest[b],loc2:s2.loc,dir2:s2.dir,lung:rest[c],ball:'',
+    text:t.join(' ')};
+}
+
+// ---- stato ----
+let days={};                         // chiave -> token
+let legend={...DEFLEG};
+let mods={};                         // chiave -> testo SMS
+try{const s=JSON.parse(localStorage.getItem('turni.days')||'null');if(s)Object.assign(days,s)}catch{}
+try{const s=JSON.parse(localStorage.getItem('turni.legend')||'null');if(s)Object.assign(legend,s)}catch{}
+try{const s=JSON.parse(localStorage.getItem('turni.mods')||'null');if(s)mods=s}catch{}
+const saveLocal=()=>{try{localStorage.setItem('turni.days',JSON.stringify(days));localStorage.setItem('turni.legend',JSON.stringify(legend));localStorage.setItem('turni.mods',JSON.stringify(mods))}catch{}};
+const rowOf=k=>{if(mods[k]){const r=parseSms(mods[k]);if(!r.error)return r}return days[k]?parseRow(days[k]):null};
+
+let today=keyOf(new Date());
+let sel=today;
+
+function labelFor(code){return legend[code]||code}
+
+function heroHTML(k){
+  const d=fromKey(k), r=rowOf(k);
+  const dayTxt=`<div class="hday"><b>${DOWL[DOW[d.getDay()]]} ${d.getDate()} ${MESI[d.getMonth()]}</b><span>${k===today?'Oggi':k===keyOf(new Date(Date.now()+864e5))?'Domani':d.getFullYear()}</span></div>`;
+  const nav=`<div class="hnav"><button type="button" id="prev" aria-label="Giorno precedente">‹</button>${dayTxt}<button type="button" id="nxt" aria-label="Giorno successivo">›</button></div>`;
+  if(!r&&!Object.keys(days).length&&!Object.keys(mods).length) return ['none',`<div class="sign"><div><div class="big" style="font-size:34px">Benvenuto</div><div class="sub" style="font-size:17px">Tocca «Carica PDF» in alto e scegli il PDF della tua preconoscenza: l'app legge i turni da sola e da qui in poi ti mostra ogni giorno quello che devi fare.</div></div></div>`];
+  if(!r) return ['none',nav+`<div class="sign"><div><div class="big" style="font-size:32px">Nessun dato</div><div class="sub">Questo giorno non è nel PDF caricato. Carica la preconoscenza del periodo.</div></div></div>`];
+  if(r.kind==='srv'){
+    const f1=r.mod?['Servizio',r.tipo==='S'?'Straordinario':'Normale']:['Orario',r.orario];
+    const modTag=r.mod?`<div class="modtag"><span>Modificato da SMS${r.tipo==='S'?' · <span class="str">STRAORDINARIO</span>':''}</span><button type="button" id="undo">${days[k]?'Ripristina turno originale':'Elimina modifica'}</button></div>`:'';
+    return ['srv',nav+`<div class="sign"><div class="route big-r"><div><small>LINEA</small>${esc(r.linea)}<span class="tn">Turno ${esc(r.turno)}</span></div></div>
+      <div><div class="tl"><span class="big">${hm(r.ini)}${plus1(r.ini)?'<span class="p1"> +1</span>':''}</span><span class="pl">${esc(locName(r.loc1,r.dir1))}</span></div>
+      <div class="tl"><span class="big">${hm(r.fin)}${plus1(r.fin)?'<span class="p1"> +1</span>':''}</span><span class="pl">${esc(locName(r.loc2,r.dir2))}</span></div>
+      <div class="sub">Durata ${esc(dur(r.lung))}</div></div></div>
+      <dl class="facts"><div><dt>${f1[0]}</dt><dd>${esc(f1[1])}</dd></div><div><dt>Gestione</dt><dd>${esc(GMAP[r.g]||r.g||'–')}</dd></div><div><dt>Stabilimento</dt><dd>${esc(STAB[r.stab]||r.stab)}</dd></div></dl>${modTag}`];
+  }
+  if(r.kind==='ris') return ['ris',nav+`<div class="sign"><div class="route">RIS</div><div><div class="big">Riserva</div><div class="sub">${r.ball?'C.Ball. '+esc(r.ball):''}</div></div></div>`];
+  if(r.kind==='abs') return ['rest',nav+`<div class="sign"><div class="route">${esc(r.code)}</div><div><div class="big">${esc(labelFor(r.code)||r.code)}</div><div class="sub">${legend[r.code]?'Nessun servizio':'Sigla senza descrizione: aggiungila nella legenda in fondo'}</div></div></div>`];
+  return ['none',nav+`<div class="sign"><div class="big" style="font-size:32px">Riga vuota</div></div>`];
+}
+
+function chip(r){
+  if(!r) return ['none','–'];
+  if(r.kind==='srv') return ['',r.linea];
+  if(r.kind==='ris') return ['ris','RIS'];
+  if(r.kind==='abs') return ['rest',r.code];
+  return ['none','–'];
+}
+function desc(r){
+  if(!r) return ['Nessun dato',''];
+  if(r.kind==='srv') return [`${hm(r.ini)} ${locName(r.loc1,r.dir1)} – ${hm(r.fin)}${plus1(r.fin)?' (+1)':''} ${locName(r.loc2,r.dir2)}`,`Turno ${r.turno}`+(r.mod?(r.tipo==='S'?' · straordinario':'')+' · da SMS':'')];
+  if(r.kind==='ris') return ['Riserva',r.ball?'C.Ball. '+r.ball:''];
+  if(r.kind==='abs') return [labelFor(r.code)||r.code,''];
+  return ['',''];
+}
+
+function render(){
+  const [cls,html]=heroHTML(sel);
+  const h=$('hero');h.className='hero '+(cls==='srv'?'':cls);h.innerHTML=(sel===today?'<span class="todaytag">OGGI</span>':'')+html;
+  if($('prev')){$('prev').onclick=()=>move(-1);$('nxt').onclick=()=>move(1)}
+  $('next').hidden=!Object.keys(days).length&&!Object.keys(mods).length;
+  if($('undo'))$('undo').onclick=()=>removeMod(sel);
+  // domani rispetto al giorno mostrato
+  const nk=keyOf(new Date(fromKey(sel).getTime()+36e5*30));
+  const nr=rowOf(nk);const [nc,nt]=chip(nr);const [d1,d2]=desc(nr);const nd=fromKey(nk);
+  $('next').innerHTML=`<div class="route ${nc}">${esc(nt)}</div><div><b>${nk===keyOf(new Date(Date.now()+864e5))?'Domani':DOWL[DOW[nd.getDay()]]+' '+nd.getDate()}: ${esc(d1)}</b><span>${esc(d2)}</span></div>`;
+  $('next').onclick=()=>{sel=nk;render()};
+  // elenco: mese del giorno selezionato ± periodo caricato
+  const keys=[...new Set([...Object.keys(days),...Object.keys(mods)])].sort();
+  $('period').textContent=keys.length?`Turni dal ${fmt(keys[0])} al ${fmt(keys[keys.length-1])}`:'';
+  $('list').innerHTML=keys.map(k=>{
+    const d=fromKey(k),r=rowOf(k),[c,t]=chip(r),[a,b]=desc(r),w=d.getDay()%6===0;
+    return `<li class="${w?'we ':''}${k===sel?'sel ':''}${k<today?'past':''}"><button type="button" data-k="${k}">
+      <span class="d">${d.getDate()}<small>${k===today?'<span class="todaymark">oggi</span>':esc(DOW[d.getDay()].toLowerCase())}</small></span>
+      <span class="chip ${c}">${esc(t)}</span><span class="t">${esc(a)}<small>${esc(b)}</small></span>
+      <span class="dur">${r.kind==='srv'?esc(dur(r.lung)):''}</span></button></li>`}).join('');
+  renderLegend();
+}
+const fmt=k=>{const d=fromKey(k);return d.getDate()+' '+MESI[d.getMonth()]};
+function move(n){const d=fromKey(sel);d.setDate(d.getDate()+n);sel=keyOf(d);render()}
+$('list').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b){sel=b.dataset.k;render();window.scrollTo({top:0,behavior:'smooth'})}});
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)});
+
+function renderLegend(){
+  const codes=new Set(Object.keys(DEFLEG));
+  for(const k in days){const r=parseRow(days[k]);if(r.kind==='abs')codes.add(r.code)}
+  const box=$('legend');
+  const have=[...box.querySelectorAll('input')].map(i=>i.dataset.c).join();
+  const list=[...codes];
+  if(have===list.join())return;
+  box.innerHTML=list.map(c=>`<label class="leg"><b>${esc(c)}</b><input id="leg-${esc(c)}" data-c="${esc(c)}" value="${esc(legend[c]||'')}" placeholder="Significato"></label>`).join('');
+}
+let legT;
+$('legend').addEventListener('input',e=>{const i=e.target;legend[i.dataset.c]=i.value.trim();saveLocal();clearTimeout(legT);legT=setTimeout(()=>{renderNoLegend()},700)});
+function renderNoLegend(){render()}
+
+// ---- lettura PDF ----
+const msg=(t,err)=>{$('msg').textContent=t;$('msg').className=err?'err':''};
+let pdfReady;
+function loadPdfjs(){
+  return pdfReady??=new Promise((ok,ko)=>{const s=document.createElement('script');
+    s.src='pdf.min.js';
+    s.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js';ok(pdfjsLib)};
+    s.onerror=()=>{pdfReady=null;ko(new Error('lettore PDF non raggiungibile'))};document.head.appendChild(s)});
+}
+async function pdfToLines(file){
+  const lib=await loadPdfjs();
+  const pdf=await lib.getDocument({isEvalSupported:false,data:new Uint8Array(await file.arrayBuffer())}).promise;
+  const out=[];
+  for(let p=1;p<=pdf.numPages;p++){
+    const page=await pdf.getPage(p);const tc=await page.getTextContent();
+    const rows=[];
+    for(const it of tc.items){const s=it.str.trim();if(!s)continue;const x=it.transform[4],y=it.transform[5];
+      let r=rows.find(r=>Math.abs(r.y-y)<3);if(!r)rows.push(r={y,items:[]});r.items.push({x,s})}
+    rows.sort((a,b)=>b.y-a.y);
+    for(const r of rows)out.push(r.items.sort((a,b)=>a.x-b.x).map(i=>i.s).join(' '));
+  }
+  return out.join('\n');
+}
+$('file').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  msg('Leggo il PDF…');
+  try{
+    const found=linesToDays(await pdfToLines(f));
+    // scarta le righe d'intestazione (es. Data inizio/termine) che hanno una seconda data
+    for(const k in found)if(isDate(found[k][2]||''))delete found[k];
+    const n=Object.keys(found).length;
+    if(!n){msg('Non ho trovato righe di turno in questo PDF. È la preconoscenza?',true);return}
+    Object.assign(days,found);saveLocal();
+    const ks=Object.keys(found).sort();
+    sel=(today>=ks[0]&&today<=ks[ks.length-1])?today:ks[0];render();
+    msg(`Caricati ${n} giorni, dal ${fmt(ks[0])} al ${fmt(ks[ks.length-1])}.`);
+  }catch(err){msg('Non riesco a leggere il PDF: '+(err.message||err),true)}
+});
+
+// ---- modifiche da SMS ----
+const box=$('smsbox'),ta=$('sms'),prev=$('smsprev');
+let parsed=null;
+$('smsopen').onclick=()=>{box.hidden=false;$('smsopen').hidden=true;ta.focus();showSms()};
+$('smscancel').onclick=()=>{ta.value='';box.hidden=true;$('smsopen').hidden=false;showSms()};
+function showSms(){
+  parsed=parseSms(ta.value);
+  $('smssave').disabled=!!parsed.error||!ta.value.trim();
+  prev.className=parsed.error?'err':'';
+  if(parsed.error||!ta.value.trim()){prev.textContent=parsed.error||'';return}
+  const r=parsed,d=fromKey(r.key);
+  prev.innerHTML=`<b>${DOWL[r.dow]} ${d.getDate()} ${MESI[d.getMonth()]} ${d.getFullYear()}</b>${r.tipo==='S'?' <span class="str">STRAORDINARIO</span>':' · normale'}<br>
+    Linea <b>${esc(r.linea)}</b> · turno ${esc(r.turno)} · ${esc(STAB[r.stab]||r.stab)}<br>
+    ${hm(r.ini)}${plus1(r.ini)?' (+1)':''} ${esc(locName(r.loc1,r.dir1))} → ${hm(r.fin)}${plus1(r.fin)?' (+1)':''} ${esc(locName(r.loc2,r.dir2))} · durata ${esc(dur(r.lung))}
+    ${mods[r.key]?'<br>Sostituisce la modifica già salvata per questo giorno.':days[r.key]?'<br>Sostituisce il turno del PDF per questo giorno.':''}`;
+}
+ta.addEventListener('input',showSms);
+box.addEventListener('submit',async e=>{
+  e.preventDefault();showSms();if(!parsed||parsed.error)return;
+  const k=parsed.key;mods[k]=parsed.text;saveLocal();sel=k;
+  ta.value='';box.hidden=true;$('smsopen').hidden=false;prev.textContent='';
+  render();window.scrollTo({top:0,behavior:'smooth'});
+  msg(`Turno del ${fmt(k)} modificato.`);
+});
+async function removeMod(k){
+  delete mods[k];saveLocal();render();msg(days[k]?`Ripristinato il turno originale del ${fmt(k)}.`:`Modifica del ${fmt(k)} eliminata.`);
+}
+
+// ---- installazione, uso senza rete, cambio di giorno ----
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+navigator.storage?.persist?.().catch(()=>{});
+function checkDay(){const n=keyOf(new Date());if(n!==today){const was=sel===today;today=n;if(was)sel=n;render()}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDay()});
+addEventListener('pageshow',checkDay);setInterval(checkDay,60000);
+
+render();
+}
+</script>
+
+</body>
+</html>
