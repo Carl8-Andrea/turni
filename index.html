@@ -28,14 +28,14 @@ button{cursor:pointer}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 10px}
 h1{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:0}
 .period{color:var(--soft);font-size:14px}
-.upl{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;font-weight:600;font-size:15px}
+.upl{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--ink);background:transparent;font-weight:600;font-size:14px}
 .upl input{display:none}
 /* hero */
-.hero{--tint:rgb(5 10 30 / .4);background:linear-gradient(var(--tint),var(--tint)),#0b1230 url(bus.jpg) 62% 60%/cover;color:#fff;border-radius:22px;padding:18px 18px 20px;position:relative;text-shadow:0 1px 3px rgb(0 0 0 / .6)}
+.hero{--tint:rgb(5 10 30 / .5);background:linear-gradient(rgb(5 10 30 / .45),transparent 35%),linear-gradient(var(--tint),var(--tint)),#0b1230 url(bus.jpg) 68% 50%/cover;color:#fff;border-radius:22px;padding:18px 18px 20px;position:relative;text-shadow:0 1px 3px rgb(0 0 0 / .6)}
 .hero.rest{--tint:rgb(15 90 58 / .72)}.hero.ris{--tint:rgb(70 40 140 / .72)}
 .hero .route{text-shadow:none}
 .hnav{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.hnav button{width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255 / .2);color:inherit;font-size:22px;line-height:1}
+.hnav button{width:40px;height:40px;border-radius:50%;border:0;background:rgb(255 255 255 / .2);color:inherit;font-size:22px;line-height:1}
 .hday{text-align:center}
 .hday b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif}
 .hday span{font-size:14px;opacity:.85}
@@ -55,12 +55,13 @@ h1{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:0}
 .tl{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-bottom:4px}
 .pl{font:600 clamp(18px,5.5vw,24px)/1.1 "Barlow Condensed",sans-serif}
 .todaytag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px}
-/* tomorrow */
-.next{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:var(--card);border:0;width:100%;text-align:left}
-.next .route{min-width:54px;height:54px;font-size:30px;border-radius:10px;background:var(--or);color:#fff}
-.next .route.rest{background:var(--rest);font-size:20px}.next .route.ris{background:var(--ris);font-size:20px}
-.next b{font:700 20px/1.1 "Barlow Condensed",sans-serif}
-.next span{display:block;font-size:14px;color:var(--soft)}
+/* collegamenti alle altre schermate */
+#vai{display:flex;justify-content:center;gap:6px;position:sticky;bottom:0;z-index:5;background:var(--bg);margin:0 -16px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+#vai button,.tasti button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--soft);background:transparent;font-weight:600;font-size:14px;white-space:nowrap}
+.tasti{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#mapbtn{display:contents}
+#stesta{display:flex;align-items:center;gap:12px;padding:14px 0 10px;position:sticky;top:0;z-index:5;background:var(--bg)}
+#stesta button{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);background:transparent;font-size:24px;line-height:1}
+#stesta h1:focus{outline:none}
 /* list */
 h2{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:26px 0 8px}
 ol{list-style:none;margin:0;padding:0}
@@ -83,19 +84,19 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 #msg{min-height:22px;font-size:14px;margin:6px 0;color:var(--soft)}
 #msg.err{color:#d33}
 @media(prefers-reduced-motion:no-preference){.hero{transition:background .25s}}
-.smsbtn{width:100%;min-height:48px;margin-top:12px;border-radius:14px;border:2px dashed var(--soft);background:transparent;font-weight:600}
 #smsbox{margin-top:12px;padding:14px;border-radius:16px;background:var(--card)}
-#smsbox[hidden],.next[hidden],.smsbtn[hidden]{display:none}
+#smsbox[hidden]{display:none}
 #smsbox label{font-weight:600;display:block;margin-bottom:6px}
 #sms{width:100%;min-height:84px;font:16px/1.4 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);resize:vertical}
 #smsprev{font-size:15px;margin:10px 0;min-height:22px}
 #smsprev.err{color:#d33}
 .row{display:flex;gap:10px;flex-wrap:wrap}
-.row button{min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;border:2px solid var(--ink);background:transparent}
+.row button{min-height:36px;padding:0 14px;border-radius:999px;font-weight:600;font-size:14px;border:1px solid var(--ink);background:transparent}
 .row button.pri{background:var(--or);border-color:var(--or);color:#fff}
 .row button:disabled{opacity:.4}
 .modtag{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:14px;font-weight:600}
-.modtag button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #fff;background:rgb(0 0 0 / .3);color:#fff;font-weight:600}
+.smsriga{display:flex;justify-content:flex-end;margin-top:12px}
+.modtag button,.smsriga button{min-height:34px;font-size:14px;padding:0 12px;border-radius:999px;border:1px solid #fff;background:rgb(0 0 0 / .3);color:#fff;font-weight:600}
 #svil{margin-top:12px;padding:14px;border-radius:16px;background:var(--card)}
 #svil[hidden]{display:none}
 #svil h2{margin:0 0 10px}
@@ -109,36 +110,130 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 .pt span{font-weight:600;font-size:18px}
 .gap{margin:6px 0 6px 37px;padding:3px 0 3px 51px;border-left:2px dashed var(--soft);font-size:14px;color:var(--soft)}
 #svil .tot{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.vin{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;color:var(--soft)}
+.vin,.vin input{font-family:Barlow,sans-serif;font-weight:500}
+.vin input{width:104px;min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.box{margin-top:12px;padding:14px;border-radius:16px;background:var(--card)}
+.box[hidden],[hidden]{display:none!important}
+.box h2{margin:0 0 10px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.seg button,.btn{min-height:38px;font-size:14px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--rest);border-color:var(--rest);color:var(--bg)}
+.seg button.mal[aria-pressed=true]{background:#b3261e;border-color:#b3261e;color:#fff}
+.pezzo{padding:12px 0;border-top:1px solid var(--line)}
+.pezzo:first-of-type{border-top:0;padding-top:0}
+.pezzo .capo{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px;font-weight:600}
+.pezzo .capo b{font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.azioni{display:flex;gap:8px;margin-top:10px}
+.azioni button{min-height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--soft);background:transparent;font-weight:600;font-size:14px}
+.campi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.campi label{font-size:14px;font-weight:600}
+.campi input{display:block;width:100%;min-height:46px;margin-top:4px;font-size:16px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);-webkit-appearance:none;appearance:none}
+.conta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.conta div{padding:10px 12px;border-radius:12px;background:var(--bg)}
+.conta b{display:block;font:700 30px/1.1 "Barlow Condensed",sans-serif}
+.conta span{display:block;font-size:14px;color:var(--soft)}
+.avviso{margin:10px 0 0;font-size:14px;font-weight:600}
 .str{display:inline-block;background:#ffd400;color:#111;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;text-shadow:none;vertical-align:middle}
+#andare label{display:block;font-size:14px;font-weight:600;margin-bottom:10px}
+#andare select{display:block;width:100%;min-height:46px;margin-top:4px;font:inherit;font-size:16px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#andare .btn{width:100%;margin-top:4px}
+#andare .btn.pri{background:var(--or);border-color:var(--or);color:#fff}
+.via{margin-top:12px;padding:12px;border-radius:12px;background:var(--bg)}
+.via .su{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.via .su b{font:700 26px/1.1 "Barlow Condensed",sans-serif}
+.via .su span{font-size:14px;color:var(--soft);text-align:right}
+.via ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.via li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;font-size:15px;line-height:1.35}
+.via li small{display:block;font-size:14px;color:var(--soft)}
+.via .li{display:grid;place-items:center;min-height:36px;padding:0 4px;border-radius:8px;background:var(--or);color:#fff;font:700 20px/1 "Barlow Condensed",sans-serif}
+.via .li.pi{background:var(--line);color:var(--ink);font:600 13px/1.1 Barlow,sans-serif}
+.via summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between}
+#mappa.casa .mver,#mappa.casa #mvivo,#mappa.casa #mlinea{display:none}
+#mcasa{display:flex;gap:8px;padding:10px 12px 0;flex-wrap:wrap}
+#mcasa button{flex:1 1 100px;min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
+#mcasa .pri{background:var(--or);border-color:var(--or);color:#fff}#mcasa button:disabled{opacity:.4}
+#mappa{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--bg);padding-top:env(safe-area-inset-top)}
+.mtop{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.mtop select{width:104px;min-height:48px;padding:0 10px;border:0;border-radius:10px;background:var(--or);color:#fff;font:700 24px/1 "Barlow Condensed",sans-serif}
+.mtop option{background:var(--bg);color:var(--ink);font-size:16px}
+.mtop div{flex:1;font-size:14px;line-height:1.3;max-height:2.6em;overflow:hidden}
+.mtop button{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--ink);font-size:14px;background:transparent;font-weight:600}
+.mver{display:grid;gap:8px;padding:0 12px 10px}
+.mver .seg button{line-height:1.2;font-size:15px;padding:6px 8px;overflow-wrap:anywhere}
+.mver select{width:100%;min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+#mbox{flex:1;min-height:0;background:var(--card);font-family:Barlow,sans-serif}
+#mvivo{margin:0;padding:0 12px 8px;font-size:14px;font-weight:600}
+.bus{position:relative;display:grid;place-items:center;width:46px;height:26px;border-radius:8px;background:#0a4bd6;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .5);font:700 15px/1 "Barlow Condensed",sans-serif}
+.bus.mio{background:#ffd400;color:#111;border-color:#111}
+.mz{display:block;width:44px;height:44px;overflow:visible;--f:#0a4bd6;--s:#fff;color:#fff;filter:drop-shadow(0 1px 2px rgb(0 0 0 / .55))}
+.mz.altra{--f:#5b6168}.mz.mio{--f:#ffd400;--s:#111;color:#111}.mz.vecchio{opacity:.55}
+.leaflet-popup-content button{display:block;width:100%;min-height:44px;margin-top:8px;padding:0 12px;border:0;border-radius:10px;background:var(--or);color:#fff;font-weight:600}
+#mnota{margin:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));font-size:13px;color:var(--soft)}
+#mnota a{color:inherit}
+.leaflet-popup-content{font:600 15px/1.35 Barlow,sans-serif}.mzt{font:700 20px/1.2 "Barlow Condensed",sans-serif}.leaflet-popup-content small{display:block;font-weight:500;color:#5b6168}
+.leaflet-bar a{width:44px!important;height:44px!important;line-height:44px!important}
+@media (prefers-color-scheme:dark){.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.85)}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
+  <header id="testa">
     <div><h1>I miei turni</h1><div class="period" id="period"></div></div>
     <label class="upl">Carica PDF<input type="file" id="file" accept="application/pdf,.pdf"></label>
   </header>
+  <div id="stesta" hidden><button type="button" id="indietro" aria-label="Torna al giorno">‹</button><div><h1 id="stit" tabindex="-1"></h1><div class="period" id="ssub"></div></div></div>
   <div id="msg" role="status"></div>
+  <main id="pgiorno">
   <section id="hero" class="hero" aria-live="polite"></section>
-  <section id="svil" aria-live="polite" hidden></section>
-  <button class="smsbtn" id="smsopen" type="button">Modifica un turno incollando l'SMS</button>
   <form id="smsbox" hidden>
     <label for="sms">Incolla qui il testo dell'SMS</label>
     <textarea id="sms" rows="3" placeholder="05.12.2026 N B 04N 403 GE 0534 CAIO A 1224 GERB 0650" autocomplete="off" autocapitalize="characters" spellcheck="false"></textarea>
     <div id="smsprev" aria-live="polite"></div>
-    <div class="row"><button class="pri" id="smssave" type="submit" disabled>Salva modifica</button><button type="button" id="smscancel">Annulla</button></div>
+    <div class="row"><button class="pri" id="smssave" type="submit" disabled>Salva</button><button type="button" id="smscancel">Annulla</button></div>
   </form>
-  <button class="next" id="next" type="button"></button>
-  <h2>Il mese</h2>
-  <ol id="list"></ol>
+  <section id="svil" aria-live="polite" hidden></section>
+  <section id="stra" class="box" hidden></section>
+  <div class="tasti"><div id="mapbtn"></div><button id="stropen" type="button" hidden>+ Straordinario</button></div>
+  <form id="strform" class="box" hidden>
+    <h2 id="strtit">Aggiungi straordinario</h2>
+    <div class="campi">
+      <label>Inizio<input id="st-ini" type="time" required></label><label>Fine<input id="st-fin" type="time" required></label>
+      <label>Linea<input id="st-linea" maxlength="5" autocomplete="off" autocapitalize="characters"></label><label>Turno<input id="st-turno" maxlength="4" inputmode="numeric" autocomplete="off"></label>
+      <label>Luogo di inizio<input id="st-loc1" maxlength="20" autocomplete="off" autocapitalize="characters"></label><label>Luogo di fine<input id="st-loc2" maxlength="20" autocomplete="off" autocapitalize="characters"></label>
+    </div>
+    <div id="strprev" class="note" style="margin:0 0 10px" aria-live="polite"></div>
+    <div class="row"><button class="pri" type="submit">Salva</button><button type="button" id="strannulla">Annulla</button></div>
+  </form>
+  <section id="giorno" class="box" hidden></section>
   <details>
     <summary>Legenda delle sigle</summary>
     <p class="note" style="margin:4px 0 10px">Scrivi cosa significano le sigle dei giorni senza servizio. Restano salvate.</p>
     <div id="legend"></div>
   </details>
-  <p class="note" id="store">I turni restano salvati solo su questo telefono e non vengono inviati a nessuno. Se cancelli i dati del browser devi ricaricare il PDF. Ogni mese tocca «Carica PDF» e scegli la nuova preconoscenza: i giorni nuovi si aggiungono, quelli già presenti si aggiornano. Con lo stesso pulsante puoi caricare anche il PDF degli orari del deposito, per vedere vetture, riprese e pause di ogni turno: va ricaricato quando cambiano gli orari.</p>
+  <details>
+    <summary>Copia di sicurezza</summary>
+    <p class="note" style="margin:4px 0 10px">Straordinari, matricole e giorni segnati esistono solo su questo telefono. Salva ogni tanto una copia in un posto sicuro. Contiene anche i giorni di malattia: non condividerla.</p>
+    <div class="row"><button type="button" id="copia">Salva una copia</button><button type="button" id="ripr">Ripristina una copia</button></div>
+    <input type="file" id="ripfile" accept="application/json,.json" hidden aria-label="File della copia">
+  </details>
+  <p class="note" id="store">I turni restano salvati solo su questo telefono e non vengono inviati a nessuno. Quando apri una mappa, lo sfondo arriva da OpenStreetMap, che vede l'indirizzo internet e la zona guardata, non i tuoi turni. Le posizioni dei mezzi arrivano da un servizio su Cloudflare, che vede l'indirizzo internet ma non la linea guardata né i turni. Se cancelli i dati del browser devi ricaricare il PDF. Ogni mese tocca «Carica PDF» e scegli la nuova preconoscenza: i giorni nuovi si aggiungono, quelli già presenti si aggiornano. Con lo stesso pulsante puoi caricare anche il PDF degli orari del deposito, per vedere vetture, riprese e pause di ogni turno: va ricaricato quando cambiano gli orari.</p>
+  <nav id="vai" aria-label="Altre schermate" hidden></nav>
+  </main>
+  <main id="p-andare" hidden><section id="andare" class="box"></section></main>
+  <main id="p-ore" hidden><section id="conta" class="box"></section></main>
+  <main id="p-mese" hidden><ol id="list"></ol></main>
 </div>
 
+<div id="mappa" role="dialog" aria-modal="true" aria-label="Mappa della linea" hidden>
+  <div class="mtop"><select id="mlinea" aria-label="Linea"></select><div id="mnome"></div><button type="button" id="mchiudi">Chiudi</button></div>
+  <div class="mver"><div class="seg" id="mdir"></div><select id="mvar" aria-label="Percorso"></select></div>
+  <p id="mvivo" hidden></p>
+  <div id="mbox"></div>
+  <div id="mcasa" hidden><button type="button" id="mgps">Usa la mia posizione</button><button type="button" id="mtogli">Togli</button><button type="button" class="pri" id="msalva">Salva partenza</button></div>
+  <p id="mnota"></p>
+</div>
+<script src="tragitti.js"></script>
 <script>
 {
 const DOW=['DOM','LUN','MAR','MER','GIO','VEN','SAB'];
@@ -212,7 +307,35 @@ try{const s=JSON.parse(localStorage.getItem('turni.days')||'null');if(s)Object.a
 try{const s=JSON.parse(localStorage.getItem('turni.legend')||'null');if(s)Object.assign(legend,s)}catch{}
 try{const s=JSON.parse(localStorage.getItem('turni.mods')||'null');if(s)mods=s}catch{}
 const saveLocal=()=>{try{localStorage.setItem('turni.days',JSON.stringify(days));localStorage.setItem('turni.legend',JSON.stringify(legend));localStorage.setItem('turni.mods',JSON.stringify(mods))}catch{}};
-const rowOf=k=>{if(mods[k]){const r=parseSms(mods[k]);if(!r.error)return r}return days[k]?parseRow(days[k]):null};
+const baseOf=k=>{if(mods[k]){const r=parseSms(mods[k]);if(!r.error)return r}return days[k]?parseRow(days[k]):null};
+
+// ---- diario: straordinari, matricole, presenze ----
+// diario[giorno] = {stato:'lavorato'|'malattia', vett:{'linea-turno-parte':matricola}, str:[{id,ini,fin,linea,turno,loc1,dir1,loc2,dir2,lung,g,stab,sms}]}
+let diario={};
+try{const s=JSON.parse(localStorage.getItem('turni.diario')||'null');if(s&&typeof s==='object'&&!Array.isArray(s))diario=s}catch{}
+function salvaDiario(){
+  for(const k in diario){const d=diario[k];if(d.vett&&!Object.keys(d.vett).length)delete d.vett;if(d.str&&!d.str.length)delete d.str;if(!d.stato)delete d.stato;if(!Object.keys(d).length)delete diario[k]}
+  try{localStorage.setItem('turni.diario',JSON.stringify(diario));return true}catch{msg('Non riesco a salvare su questo telefono: lo spazio potrebbe essere pieno.',true);return false}
+}
+const strOf=k=>diario[k]?.str||[];
+const inMin=s=>+s.slice(0,2)*60+ +s.slice(2);
+const oreMin=m=>Math.floor(m/60)+' h '+pad(m%60);
+const finMin=p=>{const a=inMin(p.ini);let b=inMin(p.fin);if(b<=a)b+=1440;return b};
+const minStr=p=>p.lung?inMin(p.lung):finMin(p)-inMin(p.ini);
+function aggiungiStr(k,p){
+  const d=diario[k]??={};d.str??=[];
+  const i=d.str.findIndex(x=>x.id===p.id||(p.sms&&x.ini===p.ini&&x.linea===p.linea&&x.turno===p.turno));
+  if(i>=0)d.str[i]={...p,id:d.str[i].id};else d.str.push(p);
+  d.str.sort((a,b)=>a.ini.localeCompare(b.ini));
+}
+const nuovoId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const strDaSms=r=>({id:nuovoId(),ini:r.ini,fin:r.fin,linea:r.linea,turno:r.turno,loc1:r.loc1,dir1:r.dir1,loc2:r.loc2,dir2:r.dir2,lung:r.lung,g:r.g,stab:r.stab,sms:true});
+const rigaStr=(p,k)=>({...p,kind:'srv',mod:true,str:true,tipo:'S',orario:'',dow:DOW[fromKey(k).getDay()],lung:p.lung||pad(Math.floor(minStr(p)/60))+pad(minStr(p)%60),linea:p.linea||'–',turno:p.turno||'–',stab:p.stab||'',g:p.g||''});
+// gli SMS con la S salvati dalle versioni precedenti diventano straordinari
+{let c=false;for(const k of Object.keys(mods)){const r=parseSms(mods[k]);if(!r.error&&r.tipo==='S'){aggiungiStr(k,strDaSms(r));delete mods[k];c=true}}if(c&&salvaDiario())saveLocal()}
+// in un giorno senza turno normale lo straordinario occupa la scheda grande
+const rowOf=k=>{const b=baseOf(k);if(b?.kind!=='srv'&&strOf(k).length)return rigaStr(strOf(k)[0],k);return b};
+const tutteChiavi=()=>[...new Set([...Object.keys(days),...Object.keys(mods),...Object.keys(diario)])].sort();
 
 let today=keyOf(new Date());
 let sel=today;
@@ -223,16 +346,16 @@ function heroHTML(k){
   const d=fromKey(k), r=rowOf(k);
   const dayTxt=`<div class="hday"><b>${DOWL[DOW[d.getDay()]]} ${d.getDate()} ${MESI[d.getMonth()]}</b><span>${k===today?'Oggi':k===keyOf(new Date(Date.now()+864e5))?'Domani':d.getFullYear()}</span></div>`;
   const nav=`<div class="hnav"><button type="button" id="prev" aria-label="Giorno precedente">‹</button>${dayTxt}<button type="button" id="nxt" aria-label="Giorno successivo">›</button></div>`;
-  if(!r&&!Object.keys(days).length&&!Object.keys(mods).length) return ['none',`<div class="sign"><div><div class="big" style="font-size:34px">Benvenuto</div><div class="sub" style="font-size:17px">Tocca «Carica PDF» in alto e scegli il PDF della tua preconoscenza: l'app legge i turni da sola e da qui in poi ti mostra ogni giorno quello che devi fare.</div></div></div>`];
+  if(!r&&!tutteChiavi().length) return ['none',`<div class="sign"><div><div class="big" style="font-size:34px">Benvenuto</div><div class="sub" style="font-size:17px">Tocca «Carica PDF» in alto e scegli il PDF della tua preconoscenza: l'app legge i turni da sola e da qui in poi ti mostra ogni giorno quello che devi fare.</div></div></div>`];
   if(!r) return ['none',nav+`<div class="sign"><div><div class="big" style="font-size:32px">Nessun dato</div><div class="sub">Questo giorno non è nel PDF caricato. Carica la preconoscenza del periodo.</div></div></div>`];
   if(r.kind==='srv'){
     const f1=r.mod?['Servizio',r.tipo==='S'?'Straordinario':'Normale']:['Orario',r.orario];
-    const modTag=r.mod?`<div class="modtag"><span>Modificato da SMS${r.tipo==='S'?' · <span class="str">STRAORDINARIO</span>':''}</span><button type="button" id="undo">${days[k]?'Ripristina turno originale':'Elimina modifica'}</button></div>`:'';
+    const modTag=r.str?`<div class="modtag"><span class="str">STRAORDINARIO</span></div>`:r.mod?`<div class="modtag"><span>Modificato da SMS${r.tipo==='S'?' · <span class="str">STRAORDINARIO</span>':''}</span><button type="button" id="undo">${days[k]?'Ripristina turno originale':'Elimina modifica'}</button></div>`:'';
     return ['srv',nav+`<div class="sign"><div class="route big-r"><div><small>LINEA</small>${esc(r.linea)}<span class="tn">Turno ${esc(r.turno)}</span></div></div>
       <div><div class="tl"><span class="big">${hm(r.ini)}${plus1(r.ini)?'<span class="p1"> +1</span>':''}</span><span class="pl">${esc(locName(r.loc1,r.dir1))}</span></div>
       <div class="tl"><span class="big">${hm(r.fin)}${plus1(r.fin)?'<span class="p1"> +1</span>':''}</span><span class="pl">${esc(locName(r.loc2,r.dir2))}</span></div>
       <div class="sub">Durata ${esc(dur(r.lung))}</div></div></div>
-      <dl class="facts"><div><dt>${f1[0]}</dt><dd>${esc(f1[1])}</dd></div><div><dt>Gestione</dt><dd>${esc(GMAP[r.g]||r.g||'–')}</dd></div><div><dt>Stabilimento</dt><dd>${esc(STAB[r.stab]||r.stab)}</dd></div></dl>${modTag}`];
+      <dl class="facts"><div><dt>${f1[0]}</dt><dd>${esc(f1[1])}</dd></div><div><dt>Gestione</dt><dd>${esc(GMAP[r.g]||r.g||'–')}</dd></div><div><dt>Stabilimento</dt><dd>${esc(STAB[r.stab]||r.stab||'–')}</dd></div></dl>${modTag}`];
   }
   if(r.kind==='ris') return ['ris',nav+`<div class="sign"><div class="route">RIS</div><div><div class="big">Riserva</div><div class="sub">${r.ball?'C.Ball. '+esc(r.ball):''}</div></div></div>`];
   if(r.kind==='abs') return ['rest',nav+`<div class="sign"><div class="route">${esc(r.code)}</div><div><div class="big">${esc(labelFor(r.code)||r.code)}</div><div class="sub">${legend[r.code]?'Nessun servizio':'Sigla senza descrizione: aggiungila nella legenda in fondo'}</div></div></div>`];
@@ -304,19 +427,54 @@ function svilHTML(r,k){
   if(x.stato==='versione')return tit+`<p class="warn">Il PDF degli orari caricato non è quello giusto per questo giorno: il turno è della versione ${esc(x.ver)}, il PDF ha la ${esc(x.altra)}. Carica gli orari aggiornati.</p>`;
   if(x.stato==='diverso')return tit+`<p class="warn">Nel PDF degli orari questo turno va dalle ${esc(x.t[2][0][1].replace('.',':'))} alle ${esc(x.t[2][x.t[2].length-1][4].replace('.',':'))}: non coincide con il tuo. Gli orari potrebbero essere cambiati.</p>`;
   if(x.stato==='manca')return tit+'<p>Questo turno non è nel PDF degli orari caricato.</p>';
-  let prec=null,gg=0,html=tit;
+  return tit+partiHTML(x.t[2],k,prefisso(r))+(x.t[0]?`<p class="tot">Guida netta ${esc(durPunto(x.t[0]))} · ore di servizio ${esc(durPunto(x.t[1]))}</p>`:'');
+}
+const prefisso=r=>r.str?'s'+r.id:noZero(r.linea||'')+'-'+(r.turno||'');
+const campoVett=(k,chiave)=>`<label class="vin">Matricola bus<input data-vett="${esc(chiave)}" data-g="${k}" value="${esc(diario[k]?.vett?.[chiave]||'')}" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="es. 3433"></label>`;
+function partiHTML(parti,k,pref){
+  let prec=null,gg=0,html='';
   const avanza=s=>{let m=minuti(s)+gg*1440;if(prec!==null&&m<prec){gg++;m+=1440}return m};
   const segno=()=>gg?'<sup>+1</sup>':'';
-  for(const [serv,ini,l1,dir,fin,l2] of x.t[2]){
+  parti.forEach(([serv,ini,l1,dir,fin,l2],i)=>{
     const a=avanza(ini);
     if(prec!==null&&a>prec)html+=`<div class="gap">Pausa di ${durata(a-prec)}</div>`;
     else if(prec!==null)html+='<div style="height:8px"></div>';
     const s1=segno();prec=a;prec=avanza(fin);const s2=segno();
     const [li,ve]=serv.split('/');
     html+=`<div class="part">${ve?`<div class="vett">${esc(li)}<small>vettura ${esc(ve)}</small></div>`:'<div class="vett disp">A disposi&shy;zione</div>'}
-      <div class="pt">${esc(ini.replace('.',':'))}${s1} <span>${esc(locName(l1,dir==='-'?'':dir))}</span><br>${esc(fin.replace('.',':'))}${s2} <span>${esc(l2)}</span></div></div>`;
-  }
-  return html+(x.t[0]?`<p class="tot">Guida netta ${esc(durPunto(x.t[0]))} · ore di servizio ${esc(durPunto(x.t[1]))}</p>`:'');
+      <div class="pt">${esc(ini.replace('.',':'))}${s1} <span>${esc(locName(l1,dir==='-'?'':dir))}</span><br>${esc(fin.replace('.',':'))}${s2} <span>${esc(l2)}</span>${ve?campoVett(k,pref+'-'+i):''}</div></div>`;
+  });
+  return html;
+}
+
+// ---- sezioni straordinario, giorno, contatori ----
+function straHTML(k){
+  const base=baseOf(k),bs=base?.kind==='srv'?base:null;
+  return '<h2>Straordinario</h2>'+strOf(k).map(p=>{
+    const r=rigaStr(p,k),x=p.linea&&p.turno?sviluppo(r,k):{};
+    const sopra=bs&&inMin(p.ini)<finMin(bs)&&finMin(p)>inMin(bs.ini);
+    return `<div class="pezzo"><div class="capo"><b>${p.linea?'Linea '+esc(p.linea):'Straordinario'}${p.turno?' · turno '+esc(p.turno):''}</b><span>${oreMin(minStr(p))}</span></div>
+      ${x.stato==='ok'?partiHTML(x.t[2],k,prefisso(r)):`<div class="pt">${hm(p.ini)}${plus1(p.ini)?'<sup>+1</sup>':''} <span>${esc(locName(p.loc1||'',p.dir1))}</span><br>${hm(p.fin)}${finMin(p)>=1440?'<sup>+1</sup>':''} <span>${esc(locName(p.loc2||'',p.dir2))}</span></div>${campoVett(k,prefisso(r)+'-0')}`}
+      ${sopra?'<p class="avviso">Si sovrappone al turno normale: controlla gli orari.</p>':''}
+      <div class="azioni"><button type="button" data-mod="${esc(p.id)}">Modifica</button><button type="button" data-del="${esc(p.id)}">Elimina</button></div></div>`}).join('');
+}
+function giornoHTML(k){
+  const st=diario[k]?.stato||'';
+  return `<h2>Com'è andata?</h2><div class="seg"><button type="button" data-stato="lavorato" aria-pressed="${st==='lavorato'}">Lavorato</button><button type="button" class="mal" data-stato="malattia" aria-pressed="${st==='malattia'}">Malattia</button></div>${st==='malattia'&&strOf(k).length?'<p class="avviso">In malattia: lo straordinario di questo giorno non viene contato.</p>':''}`;
+}
+function somma(da,a){                     // estremi compresi, chiavi AAAA-MM-GG
+  const o={fatto:0,prog:0,lav:0,mal:0},ora=new Date();
+  for(const k in diario){if(k<da||k>a)continue;
+    const d=diario[k];if(d.stato==='lavorato')o.lav++;if(d.stato==='malattia'){o.mal++;continue}
+    for(const p of strOf(k)){const f=fromKey(k);f.setMinutes(finMin(p));o[f<=ora?'fatto':'prog']+=minStr(p)}}
+  return o;
+}
+function contaHTML(k){
+  const d=fromKey(k),g=(d.getDay()+6)%7,l=new Date(d.getFullYear(),d.getMonth(),d.getDate()-g),e=new Date(d.getFullYear(),d.getMonth(),d.getDate()-g+6);
+  const w=somma(keyOf(l),keyOf(e)),pre=k.slice(0,8),m=somma(pre+'01',pre+'31');
+  const cas=(t,x)=>`<div><span>${t}</span><b>${oreMin(x.fatto)}</b>${x.prog?`<span>+ ${oreMin(x.prog)} in programma</span>`:''}</div>`;
+  return `<div class="conta">${cas(`Settimana ${l.getDate()}${l.getMonth()!==e.getMonth()?' '+MESI[l.getMonth()].slice(0,3):''}–${e.getDate()} ${MESI[e.getMonth()].slice(0,3)}`,w)}${cas(MESI[d.getMonth()][0].toUpperCase()+MESI[d.getMonth()].slice(1)+' '+d.getFullYear(),m)}</div>
+    <p class="avviso">Giorni segnati nel mese: ${m.lav} lavorati, ${m.mal} di malattia</p>`;
 }
 
 function chip(r){
@@ -328,7 +486,7 @@ function chip(r){
 }
 function desc(r){
   if(!r) return ['Nessun dato',''];
-  if(r.kind==='srv') return [`${hm(r.ini)} ${locName(r.loc1,r.dir1)} – ${hm(r.fin)}${plus1(r.fin)?' (+1)':''} ${locName(r.loc2,r.dir2)}`,`Turno ${r.turno}`+(r.mod?(r.tipo==='S'?' · straordinario':'')+' · da SMS':'')];
+  if(r.kind==='srv') return [`${hm(r.ini)} ${locName(r.loc1,r.dir1)} – ${hm(r.fin)}${plus1(r.fin)?' (+1)':''} ${locName(r.loc2,r.dir2)}`,`Turno ${r.turno}`+(r.mod?(r.str?' · straordinario':' · da SMS'):'')];
   if(r.kind==='ris') return ['Riserva',r.ball?'C.Ball. '+r.ball:''];
   if(r.kind==='abs') return [labelFor(r.code)||r.code,''];
   return ['',''];
@@ -336,31 +494,64 @@ function desc(r){
 
 function render(){
   const [cls,html]=heroHTML(sel);
-  const h=$('hero');h.className='hero '+(cls==='srv'?'':cls);h.innerHTML=(sel===today?'<span class="todaytag">OGGI</span>':'')+html;
+  const h=$('hero');h.className='hero '+(cls==='srv'?'':cls);h.innerHTML=(sel===today?'<span class="todaytag">OGGI</span>':'')+html+`<div class="smsriga"${box.hidden?'':' hidden'}><button type="button" id="smsopen">Incolla SMS</button></div>`;
   if($('prev')){$('prev').onclick=()=>move(-1);$('nxt').onclick=()=>move(1)}
-  $('next').hidden=!Object.keys(days).length&&!Object.keys(mods).length;
+  const vuota=!tutteChiavi().length;
   if($('undo'))$('undo').onclick=()=>removeMod(sel);
-  const rs=rowOf(sel),sv=$('svil');sv.hidden=!(rs&&rs.kind==='srv');sv.innerHTML=sv.hidden?'':svilHTML(rs,sel);
-  // domani rispetto al giorno mostrato
-  const nk=keyOf(new Date(fromKey(sel).getTime()+36e5*30));
-  const nr=rowOf(nk);const [nc,nt]=chip(nr);const [d1,d2]=desc(nr);const nd=fromKey(nk);
-  $('next').innerHTML=`<div class="route ${nc}">${esc(nt)}</div><div><b>${nk===keyOf(new Date(Date.now()+864e5))?'Domani':DOWL[DOW[nd.getDay()]]+' '+nd.getDate()}: ${esc(d1)}</b><span>${esc(d2)}</span></div>`;
-  $('next').onclick=()=>{sel=nk;render()};
+  const rs=baseOf(sel),sv=$('svil');sv.hidden=!(rs&&rs.kind==='srv');sv.innerHTML=sv.hidden?'':svilHTML(rs,sel);
+  $('stra').hidden=!strOf(sel).length;$('stra').innerHTML=strOf(sel).length?straHTML(sel):'';
+  $('stropen').hidden=vuota||!$('strform').hidden;
+  $('giorno').hidden=vuota||sel>today;$('giorno').innerHTML=giornoHTML(sel);
+  $('conta').innerHTML=contaHTML(sel);
+  disegnaAndare();
+  disegnaVai(vuota);
+  $('mapbtn').innerHTML=lineeDi(sel).map(l=>`<button type="button" data-mappa="${esc(l)}">Mappa linea ${esc(l)}</button>`).join('')||'<button type="button" data-mappa="">Mappa delle linee</button>';
   // elenco: mese del giorno selezionato ± periodo caricato
-  const keys=[...new Set([...Object.keys(days),...Object.keys(mods)])].sort();
+  const keys=tutteChiavi();
   $('period').textContent=keys.length?`Turni dal ${fmt(keys[0])} al ${fmt(keys[keys.length-1])}`:'';
   $('list').innerHTML=keys.map(k=>{
-    const d=fromKey(k),r=rowOf(k),[c,t]=chip(r),[a,b]=desc(r),w=d.getDay()%6===0;
+    const d=fromKey(k),r=rowOf(k),[c,t]=chip(r),[a,b0]=desc(r),w=d.getDay()%6===0,st=diario[k]?.stato;
+    const tot=strOf(k).reduce((n,p)=>n+minStr(p),0),b=[b0,tot&&!r?.str?'+ '+oreMin(tot)+' straord.':'',st||''].filter(Boolean).join(' · ');
     return `<li class="${w?'we ':''}${k===sel?'sel ':''}${k<today?'past':''}"><button type="button" data-k="${k}">
       <span class="d">${d.getDate()}<small>${k===today?'<span class="todaymark">oggi</span>':esc(DOW[d.getDay()].toLowerCase())}</small></span>
       <span class="chip ${c}">${esc(t)}</span><span class="t">${esc(a)}<small>${esc(b)}</small></span>
-      <span class="dur">${r.kind==='srv'?esc(dur(r.lung)):''}</span></button></li>`}).join('');
-  renderLegend();
+      <span class="dur">${r?.kind==='srv'?esc(dur(r.lung)):''}</span></button></li>`}).join('');
+  renderLegend();titoloSch();
 }
 const fmt=k=>{const d=fromKey(k);return d.getDate()+' '+MESI[d.getMonth()]};
-function move(n){const d=fromKey(sel);d.setDate(d.getDate()+n);sel=keyOf(d);render()}
-$('list').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b){sel=b.dataset.k;render();window.scrollTo({top:0,behavior:'smooth'})}});
-addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)});
+function move(n){chiudiStr();const d=fromKey(sel);d.setDate(d.getDate()+n);sel=keyOf(d);render()}
+$('list').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b){chiudiStr();sel=b.dataset.k;render();giornoY=0;indietro()}});
+
+// ---- schermate: il giorno è la pagina principale, le altre si aprono dai collegamenti ----
+// ogni schermata è un passo della cronologia: funziona anche il gesto «indietro» del telefono
+const TITOLI={andare:'Come arrivare',ore:'Ore di straordinario',mese:'Il mese'};
+let sch='',giornoY=0,tornando=false;
+history.scrollRestoration='manual';
+function indietro(){if(tornando)return;tornando=true;history.back()}   // un doppio tocco non deve uscire dall'app
+function apriSch(s){history.pushState({sch:s},'');msg('');mostraSch(s)}
+function mostraSch(s){
+  if(!TITOLI[s]||!tutteChiavi().length)s='';
+  if(s===sch)return;
+  const prima=sch;if(!prima)giornoY=scrollY;
+  sch=s;$('testa').hidden=$('pgiorno').hidden=!!s;$('stesta').hidden=!s;
+  for(const x in TITOLI)$('p-'+x).hidden=x!==s;
+  titoloSch();
+  if(!s){scrollTo(0,giornoY);$('vai').querySelector(`[data-vai="${prima}"]`)?.focus({preventScroll:true});return}
+  scrollTo(0,0);$('stit').focus({preventScroll:true});
+  if(s==='mese')$('list').querySelector('.sel')?.scrollIntoView({block:'center'});
+}
+function titoloSch(){
+  if(!sch)return;const d=fromKey(sel);
+  $('stit').textContent=TITOLI[sch];
+  $('ssub').textContent=sch==='mese'?$('period').textContent:`${DOWL[DOW[d.getDay()]]} ${d.getDate()} ${MESI[d.getMonth()]}`;
+}
+function disegnaVai(vuota){
+  const v=$('vai');v.hidden=vuota;if(vuota)return;
+  v.innerHTML=[sel>=today&&presenze(sel).length&&'andare','ore','mese'].filter(Boolean).map(x=>`<button type="button" data-vai="${x}">${TITOLI[x]}</button>`).join('');
+}
+$('vai').addEventListener('click',e=>{const b=e.target.closest('[data-vai]');if(b)apriSch(b.dataset.vai)});
+$('indietro').onclick=indietro;
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||!$('mappa').hidden||sch)return;if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)});
 
 function renderLegend(){
   const codes=new Set(Object.keys(DEFLEG));
@@ -426,8 +617,8 @@ $('file').addEventListener('change',async e=>{
 // ---- modifiche da SMS ----
 const box=$('smsbox'),ta=$('sms'),prev=$('smsprev');
 let parsed=null;
-$('smsopen').onclick=()=>{box.hidden=false;$('smsopen').hidden=true;ta.focus();showSms()};
-$('smscancel').onclick=()=>{ta.value='';box.hidden=true;$('smsopen').hidden=false;showSms()};
+$('hero').addEventListener('click',e=>{if(e.target.id!=='smsopen')return;box.hidden=false;render();ta.focus();showSms()});
+$('smscancel').onclick=()=>{ta.value='';box.hidden=true;render();showSms()};
 function showSms(){
   parsed=parseSms(ta.value);
   $('smssave').disabled=!!parsed.error||!ta.value.trim();
@@ -437,28 +628,367 @@ function showSms(){
   prev.innerHTML=`<b>${DOWL[r.dow]} ${d.getDate()} ${MESI[d.getMonth()]} ${d.getFullYear()}</b>${r.tipo==='S'?' <span class="str">STRAORDINARIO</span>':' · normale'}<br>
     Linea <b>${esc(r.linea)}</b> · turno ${esc(r.turno)} · ${esc(STAB[r.stab]||r.stab)}<br>
     ${hm(r.ini)}${plus1(r.ini)?' (+1)':''} ${esc(locName(r.loc1,r.dir1))} → ${hm(r.fin)}${plus1(r.fin)?' (+1)':''} ${esc(locName(r.loc2,r.dir2))} · durata ${esc(dur(r.lung))}
-    ${mods[r.key]?'<br>Sostituisce la modifica già salvata per questo giorno.':days[r.key]?'<br>Sostituisce il turno del PDF per questo giorno.':''}`;
+    ${r.tipo==='S'?'<br>Si aggiunge come straordinario: il turno normale resta.':mods[r.key]?'<br>Sostituisce la modifica già salvata per questo giorno.':days[r.key]?'<br>Sostituisce il turno del PDF per questo giorno.':''}`;
 }
 ta.addEventListener('input',showSms);
 box.addEventListener('submit',async e=>{
   e.preventDefault();showSms();if(!parsed||parsed.error)return;
-  const k=parsed.key;mods[k]=parsed.text;saveLocal();sel=k;
-  ta.value='';box.hidden=true;$('smsopen').hidden=false;prev.textContent='';
+  const k=parsed.key,extra=parsed.tipo==='S';
+  if(extra){aggiungiStr(k,strDaSms(parsed));salvaDiario()}else{mods[k]=parsed.text;saveLocal()}
+  chiudiStr();sel=k;
+  ta.value='';box.hidden=true;prev.textContent='';
   render();window.scrollTo({top:0,behavior:'smooth'});
-  msg(`Turno del ${fmt(k)} modificato.`);
+  msg(extra?`Straordinario aggiunto al ${fmt(k)}.`:`Turno del ${fmt(k)} modificato.`);
 });
 async function removeMod(k){
   delete mods[k];saveLocal();render();msg(days[k]?`Ripristinato il turno originale del ${fmt(k)}.`:`Modifica del ${fmt(k)} eliminata.`);
 }
 
+// ---- straordinario a mano ----
+let inMod=null;
+const duePunti=s=>hm(s),senza=s=>s.replace(':','');
+function chiudiStr(){inMod=null;$('strform').hidden=true;$('strform').reset();$('strprev').textContent=''}
+function apriStr(p){
+  inMod=p||null;$('strform').reset();$('strform').hidden=false;$('stropen').hidden=true;
+  $('strtit').textContent=(p?'Modifica':'Aggiungi')+' straordinario del '+fmt(sel);
+  if(p){$('st-ini').value=duePunti(p.ini);$('st-fin').value=duePunti(p.fin);for(const c of ['linea','turno','loc1','loc2'])$('st-'+c).value=p[c]||''}
+  anteStr();$('strform').scrollIntoView({block:'center'});
+}
+function datiStr(){
+  const i=senza($('st-ini').value),f=senza($('st-fin').value);if(!i||!f||i===f)return null;
+  const v=c=>$('st-'+c).value.trim().toUpperCase();
+  const p={...(inMod||{}),id:inMod?.id||nuovoId(),linea:v('linea'),turno:v('turno')&&v('turno').padStart(3,'0'),loc1:v('loc1'),loc2:v('loc2')};
+  // se gli orari non cambiano restano quelli dell'SMS, compresa la durata ufficiale
+  if(!inMod||hm(inMod.ini)!==$('st-ini').value||hm(inMod.fin)!==$('st-fin').value){p.ini=i;p.fin=f;delete p.lung}
+  if(inMod&&p.loc1!==inMod.loc1)delete p.dir1;if(inMod&&p.loc2!==inMod.loc2)delete p.dir2;
+  return p;
+}
+function anteStr(){const p=datiStr();$('strprev').textContent=p?`Durata ${oreMin(minStr(p))}${finMin(p)>=1440?', finisce il giorno dopo':''}`:'Inserisci inizio e fine: la durata si calcola da sola.'}
+$('strform').addEventListener('input',anteStr);
+$('stropen').onclick=()=>apriStr();
+$('strannulla').onclick=()=>{chiudiStr();render()};
+$('strform').addEventListener('submit',e=>{e.preventDefault();const p=datiStr();if(!p){$('strprev').textContent='Inizio e fine devono essere diversi.';return}
+  aggiungiStr(sel,p);salvaDiario();chiudiStr();render();msg(`Straordinario del ${fmt(sel)} salvato.`)});
+$('stra').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.mod)return apriStr(strOf(sel).find(p=>p.id===b.dataset.mod));
+  if(b.dataset.del){
+    if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confermi?';return}
+    const d=diario[sel];d.str=d.str.filter(p=>p.id!==b.dataset.del);
+    for(const c in d.vett||{})if(c.startsWith('s'+b.dataset.del+'-'))delete d.vett[c];
+    salvaDiario();chiudiStr();render();msg('Straordinario eliminato.');
+  }
+});
+$('giorno').addEventListener('click',e=>{const b=e.target.closest('button[data-stato]');if(!b)return;
+  const d=diario[sel]??={};d.stato=d.stato===b.dataset.stato?'':b.dataset.stato;salvaDiario();render()});
+document.addEventListener('input',e=>{const c=e.target.dataset?.vett;if(!c)return;
+  const d=diario[e.target.dataset.g]??={};d.vett??={};const v=e.target.value.trim();if(v)d.vett[c]=v;else delete d.vett[c];salvaDiario()});
+
+// ---- mappa dei percorsi (dati aperti GTT in percorsi.json) ----
+function lineeDi(k){                     // linee delle vetture del giorno, altrimenti quella del turno
+  const b=baseOf(k),o=new Set();
+  for(const r of [...(b?.kind==='srv'?[b]:[]),...strOf(k).filter(p=>p.linea).map(p=>rigaStr(p,k))]){
+    const x=sviluppo(r,k),v=x.stato==='ok'?x.t[2].map(p=>p[0].split('/')).filter(p=>p[1]).map(p=>noZero(p[0])):[];
+    (v.length?v:[noZero(r.linea)]).forEach(l=>o.add(l));
+  }
+  return [...o];
+}
+let percorsi=null,corse={},mapLib,mappa=null,strati=null,mSel={l:'',d:1,i:0};
+function caricaMappa(){
+  return mapLib??=(async()=>{
+    const css=document.createElement('link');css.rel='stylesheet';css.href='leaflet.css';
+    const js=document.createElement('script');js.src='leaflet.js';
+    const pronti=[css,js].map(e=>new Promise((ok,ko)=>{e.onload=ok;e.onerror=()=>ko(new Error('mappa non raggiungibile'))}));
+    document.head.append(css,js);
+    const [q]=await Promise.all([fetch('percorsi.json').then(x=>{if(!x.ok)throw new Error('percorsi non raggiungibili');return x.json()}),...pronti]);
+    percorsi=q;
+    if(MEZZI)await fetch('corse.json').then(x=>x.json()).then(x=>{corse=x}).catch(()=>{});   // corsa -> vettura e verso
+  })().catch(e=>{mapLib=null;throw e});
+}
+function decodifica(t){
+  const o=[];let i=0,a=0,b=0;const n=()=>{let r=0,s=0,c;do{c=t.charCodeAt(i++)-63;r|=(c&31)<<s;s+=5}while(c>=32);return r&1?~(r>>1):r>>1};
+  while(i<t.length){a+=n();b+=n();o.push([a/1e5,b/1e5])}
+  return o;
+}
+async function apriMappa(linea,perCasa=false){
+  modoCasa=perCasa;$('mappa').classList.toggle('casa',perCasa);$('mcasa').hidden=!perCasa;$('mnome').textContent=perCasa?'Punto di partenza da casa':'';
+  $('mappa').hidden=false;document.documentElement.style.overflow='hidden';history.pushState({mappa:1,sch},'');
+  $('mnota').textContent='Carico la mappa…';$('mchiudi').focus();
+  try{await caricaMappa()}catch(e){$('mnota').textContent='Non riesco ad aprire la mappa: serve la rete la prima volta.';return}
+  if(!mappa){
+    mappa=L.map('mbox',{preferCanvas:true,renderer:L.canvas({tolerance:12}),zoomControl:false,zoomSnap:.25,zoomDelta:1}).setView([45.06,7.65],12);
+    L.control.zoom({position:'bottomright',zoomInTitle:'Ingrandisci',zoomOutTitle:'Riduci'}).addTo(mappa);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(mappa);
+    mappa.attributionControl.setPrefix('Leaflet');mappa.on('zoomend',misura);
+    strati=L.layerGroup().addTo(mappa);mappa.on('click',e=>{if(modoCasa)segnaCasa([e.latlng.lat,e.latlng.lng])});
+    $('mlinea').innerHTML=Object.keys(percorsi.linee).sort((a,b)=>a.localeCompare(b,'it',{numeric:true})).map(l=>`<option>${esc(l)}</option>`).join('');
+  }
+  mappa.invalidateSize();
+  if(casaSegno){casaSegno.remove();casaSegno=null}
+  if(perCasa)return mostraCasa();
+  const c=percorsi.linee[linea];
+  mostraLinea(c?linea:mSel.l||'4',linea&&!c?`La linea ${linea} non è nei dati pubblici GTT: scegline un'altra.`:'');
+  aggiornaVivo();
+}
+function chiudiMappa(){$('mappa').hidden=true;modoCasa=false;clearTimeout(vivoT);mappa?.closePopup();document.documentElement.style.overflow=''}
+function mostraLinea(l,avviso){mSel={l,d:percorsi.linee[l].v[0][0],i:0};$('mlinea').value=l;disegna(avviso)}
+// da lontano le fermate sono puntini, da vicino si toccano bene
+function misura(){const z=mappa.getZoom(),g=z<13?2.5:z<14.5?4.5:7;strati.eachLayer(x=>{if(x.options.fermata)x.setStyle({radius:g,weight:z<13?1:2})})}
+function disegna(avviso){
+  const q=percorsi.linee[mSel.l],f=percorsi.fermate,di=d=>q.v.filter(v=>v[0]===d),vs=di(mSel.d),v=vs[mSel.i];
+  const capo=(v,n)=>f[v[4].at(n)][1].replace(/ CAP$/,'');
+  $('mnome').textContent=q.n;
+  $('mdir').innerHTML=[1,0].filter(d=>di(d).length).map(d=>`<button type="button" data-d="${d}" aria-pressed="${d===mSel.d}">(${d?'A':'R'}) verso ${esc(capo(di(d)[0],-1))}</button>`).join('');
+  $('mvar').hidden=vs.length<2;
+  $('mvar').innerHTML=vs.map((v,i)=>`<option value="${i}">${i?'':'Principale: '}${esc(capo(v,0))} → ${esc(capo(v,-1))} (${v[4].length} fermate)</option>`).join('');$('mvar').value=mSel.i;
+  strati.clearLayers();
+  const p=decodifica(v[3]);
+  L.polyline(p,{color:'#fff',weight:9,opacity:.9,interactive:false}).addTo(strati);
+  const linea=L.polyline(p,{color:'#ff5a1f',weight:5,interactive:false}).addTo(strati);
+  v[4].forEach((n,i)=>{
+    const [cod,nome,la,lo]=f[n],capi=i===0||i===v[4].length-1;
+    L.circleMarker([la,lo],{fermata:!capi,radius:capi?9:5,color:capi?'#fff':'#ff5a1f',weight:capi?3:2,fillColor:capi?'#111315':'#fff',fillOpacity:1})
+      .bindPopup(`${esc(nome)}<small>Fermata ${esc(cod)} · ${i===0?'partenza':i===v[4].length-1?'arrivo':`${i+1}ª di ${v[4].length}`}</small>`).addTo(strati);
+  });
+  mappa.fitBounds(linea.getBounds(),{padding:[18,18],animate:false});misura();disegnaMezzi();
+  const g=percorsi.data;
+  $('mnota').innerHTML=(avviso?`<b>${esc(avviso)}</b><br>`:'')+`${MEZZI?'Tocca un mezzo per turno e vettura. Blu: direzione scelta, grigio: direzione opposta, giallo: il tuo. ':''}Tocca una fermata per vedere nome e numero. Percorsi del ${+g.slice(6)}/${+g.slice(4,6)}/${g.slice(0,4)}, senza le deviazioni del giorno. Fonte dati: <a href="https://www.gtt.to.it" target="_blank" rel="noopener">GTT S.p.A. – Gruppo Torinese Trasporti</a>`;
+}
+// ---- partenza da casa: solo un punto sulla mappa, salvato sul telefono ----
+let modoCasa=false,casaSegno=null,casa=null;
+try{const c=JSON.parse(localStorage.getItem('turni.casa')||'null');if(Array.isArray(c)&&c.every(Number.isFinite))casa=c}catch{}
+function segnaCasa(p){
+  if(casaSegno)casaSegno.setLatLng(p);
+  else casaSegno=L.marker(p,{draggable:true,title:'Casa',icon:L.divIcon({className:'',iconSize:[46,26],html:'<div class="bus mio">Casa</div>'})}).addTo(mappa);
+  $('msalva').disabled=false;
+}
+function mostraCasa(){
+  strati.clearLayers();for(const s of segni.values())s.remove();segni.clear();mappa.closePopup();
+  $('mtogli').hidden=!casa;$('msalva').disabled=true;
+  if(casa){segnaCasa(casa);mappa.setView(casa,16,{animate:false})}else mappa.setView([45.06,7.65],12,{animate:false});
+  $('mnota').textContent='Ingrandisci e tocca il punto da cui parti, poi salva. Resta solo su questo telefono e non entra nella copia di sicurezza.';
+}
+function salvaCasa(p){
+  casa=p;try{p?localStorage.setItem('turni.casa',JSON.stringify(p)):localStorage.removeItem('turni.casa')}catch{}
+  viaDa='';indietro();render();msg(p?'Punto di partenza salvato.':'Punto di partenza tolto.');
+}
+$('msalva').onclick=()=>{const p=casaSegno.getLatLng();salvaCasa([+p.lat.toFixed(5),+p.lng.toFixed(5)])};
+$('mtogli').onclick=()=>salvaCasa(null);
+$('mgps').onclick=()=>{
+  $('mnota').textContent='Cerco la posizione…';
+  const no=()=>{$('mnota').textContent='Posizione non disponibile: tocca il punto sulla mappa.'};
+  if(!navigator.geolocation)return no();
+  navigator.geolocation.getCurrentPosition(p=>{if(!modoCasa)return;const c=[p.coords.latitude,p.coords.longitude];segnaCasa(c);mappa.setView(c,16);$('mnota').textContent='Controlla il punto: puoi spostarlo. Poi salva.'},no,{enableHighAccuracy:true,timeout:12000});
+};
+
+// ---- come arrivare al posto cambio ----
+let viaA=0,viaDa='',viaK='',viaN=0;
+// posti in cui bisogna presentarsi: l'inizio e ogni ripresa che comincia in un luogo diverso da dove è finita la precedente
+function presenze(k){
+  const b=baseOf(k),o=[];let prec=null;
+  if(diario[k]?.stato==='malattia')return o;
+  for(const r of [...(b?.kind==='srv'?[b]:[]),...strOf(k).map(p=>rigaStr(p,k))].sort((x,y)=>inMin(x.ini)-inMin(y.ini))){
+    const x=sviluppo(r,k);let m=0;
+    const parti=x.stato==='ok'?x.t[2].map(p=>[minuti(p[1]),p[2],p[3],minuti(p[4]),p[5]]):[[inMin(r.ini),r.loc1||'',r.dir1||'',finMin(r),r.loc2||'']];
+    const passo=v=>{while(v<m)v+=1440;return m=v};
+    for(const [i,l1,dir,f,l2] of parti){
+      const T=passo(i),fine=passo(f);
+      if(l1&&(!prec||prec.luogo!==l1))o.push({T,luogo:l1,dir:/^[AR]$/.test(dir)?dir:'',prec});
+      prec={luogo:l2,fine};
+    }
+  }
+  return o;
+}
+const oraDi=m=>{m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)};
+const nomePosto=l=>Tragitti.POSTI[l]?.[0]||l;
+function disegnaAndare(){
+  const box=$('andare'),pr=sel>=today?presenze(sel):[];viaN++;if(!pr.length){box.innerHTML='<p class="avviso" style="margin:0">Per questo giorno non c\'è un posto cambio da raggiungere.</p>';return}
+  if(viaK!==sel){viaK=sel;viaA=0;viaDa=''}
+  if(viaA>=pr.length)viaA=0;
+  const p=pr[viaA],da=[];
+  if(p.prec?.luogo)da.push(['@'+p.prec.luogo,`${nomePosto(p.prec.luogo)}, dove finisci alle ${oraDi(p.prec.fine)}`]);
+  da.push(['casa',casa?'Casa':'Casa (da impostare)']);
+  if(p.luogo!=='GERB')da.push(['GERB','Deposito Gerbido']);
+  if(!da.some(d=>d[0]===viaDa))viaDa=da[0][0]==='casa'&&!casa&&da[1]?da[1][0]:da[0][0];
+  box.innerHTML=`<label>Dove e quando<select id="viaa">${pr.map((x,i)=>`<option value="${i}"${i===viaA?' selected':''}>${oraDi(x.T)} · ${esc(nomePosto(x.luogo))}${x.dir?' ('+x.dir+')':''}</option>`).join('')}</select></label>
+    <label>Parto da<select id="viada">${da.map(d=>`<option value="${esc(d[0])}"${d[0]===viaDa?' selected':''}>${esc(d[1])}</option>`).join('')}</select></label>
+    <button type="button" class="btn pri" id="viacalc">Trova i mezzi</button>
+    <button type="button" class="btn" id="viacasa">${casa?'Cambia il punto di casa':'Imposta il punto di casa'}</button>
+    <div id="viaout" aria-live="polite"></div>`;
+  $('viaa').onchange=e=>{viaA=+e.target.value;viaDa='';disegnaAndare()};
+  $('viada').onchange=e=>{viaDa=e.target.value;viaN++;$('viaout').innerHTML=''};
+  $('viacasa').onclick=()=>apriMappa('',true);
+  $('viacalc').onclick=()=>trovaMezzi(p);
+}
+async function trovaMezzi(p){
+  if(viaDa==='casa'&&!casa)return apriMappa('',true);
+  const n=++viaN,giorno=sel,out=$('viaout'),dice=t=>{out.innerHTML=`<p class="avviso">${t}</p>`};
+  dice('Cerco i mezzi…');
+  try{await Tragitti.carica()}catch{if(n===viaN)dice('Non riesco a leggere gli orari: serve la rete la prima volta.');return}
+  if(n!==viaN)return;
+  const a=Tragitti.punti(p.luogo,p.dir),da=viaDa==='casa'?[casa]:Tragitti.punti(viaDa.replace('@',''),'');
+  if(!a?.length||!da?.length)return dice(`Non conosco ancora la posizione di ${esc(!a?.length?p.luogo:viaDa.replace('@',''))}.`);
+  const q=Tragitti.calcola({giorno,T:p.T,da,a,nonPrima:viaDa[0]==='@'?p.prec.fine:-1e9});
+  if(q.stato==='orari')return dice(`GTT ha pubblicato gli orari completi fino al ${fmt(Tragitti.fine())}: per questo giorno non posso calcolare.`);
+  if(q.stato==='tempo'&&viaDa[0]==='@')return dice('Dalla fine della ripresa precedente non c\'è abbastanza tempo con i mezzi pubblici.');
+  if(q.stato!=='ok')return dice('A quest\'ora non ci sono mezzi pubblici utili per arrivare in tempo.');
+  out.innerHTML=(q.presto?'<p class="avviso">Nessun mezzo arriva tra 10 e 45 minuti prima: questo è l\'ultimo utile.</p>':'')+q.viaggi.map((v,i)=>i?`<details class="via"><summary><span>Parti ${oraDi(v.parti)}, arrivi ${oraDi(v.arrivi)}</span><span>${cambiTxt(v)}</span></summary>${passiHTML(v,p)}</details>`:`<div class="via"><div class="su"><b>Parti alle ${oraDi(v.parti)}${v.parti<0?' del giorno prima':''}</b><span>arrivi ${oraDi(v.arrivi)}<br>${durata(p.T-v.arrivi)} prima · ${cambiTxt(v)}</span></div>${passiHTML(v,p)}</div>`).join('')+
+    '<p class="note" style="margin:10px 0 0">Orari programmati GTT: ritardi, scioperi e deviazioni non sono compresi. I tratti a piedi sono stimati.</p>';
+}
+const cambiTxt=v=>v.cambi<0?'a piedi':v.cambi===0?'diretto':v.cambi===1?'1 cambio':v.cambi+' cambi';
+function passiHTML(v,p){
+  const f=x=>`${esc(x.n)}${x.n.startsWith('METRO')?'':' ('+esc(x.c)+')'}`;
+  return '<ol>'+v.passi.map((s,i)=>{
+    if(s.linea)return `<li><span class="li">${esc(s.linea==='METRO'?'M1':s.linea)}</span><div><b>${oraDi(s.da)}</b> ${f(s.su)} → <b>${oraDi(s.a)}</b> ${f(s.giu)}<small>verso ${esc(s.verso)} · ${s.fermate} ${s.fermate===1?'fermata':'fermate'}</small></div></li>`;
+    if(!s.piedi)return '';
+    const poi=v.passi[i+1];
+    return `<li><span class="li pi">a piedi</span><div>${s.piedi} min fino a ${poi?.su?f(poi.su):esc(nomePosto(p.luogo))}</div></li>`}).join('')+'</ol>';
+}
+
+// ---- mezzi in tempo reale ----
+// un servizio intermedio chiede le posizioni a GTT al massimo ogni 30 secondi per tutti.
+// Sta su Cloudflare (sorgente: turni-strumenti/servizio-cloudflare.js). Con '' la funzione si spegne.
+const MEZZI='https://mezzi.mezzi-torino.workers.dev/mezzi.json';
+let vivoT,vivi=null,vivoErr='',segni=new Map(),vivoN=0;
+async function aggiornaVivo(){
+  clearTimeout(vivoT);if(!MEZZI||modoCasa||$('mappa').hidden||document.hidden||!mappa)return;
+  const n=++vivoN;
+  try{
+    const x=await fetch(MEZZI,{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!x.ok)throw 0;
+    const q=await x.json();if(n!==vivoN)return;
+    if(q.ora){q.mezzi=q.mezzi.map(m=>[...m.slice(0,6),...(corse[m[6]]||['',null])]);vivi=q}vivoErr=q.errore?'GTT non risponde':'';
+  }catch{if(n!==vivoN)return;vivoErr='Posizioni non raggiungibili'}
+  disegnaMezzi();
+  clearTimeout(vivoT);if(!$('mappa').hidden)vivoT=setTimeout(aggiornaVivo,30000);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)aggiornaVivo()});
+// vetture dei miei turni in corso, o che iniziano entro un'ora
+function mieVetture(){
+  const o=[],ora=Date.now();
+  for(const g of [-1,0]){
+    const d=fromKey(today);d.setDate(d.getDate()+g);const k=keyOf(d),b=baseOf(k);
+    if(diario[k]?.stato==='malattia')continue;
+    for(const r of [...(b?.kind==='srv'?[b]:[]),...strOf(k).filter(p=>p.linea).map(p=>rigaStr(p,k))]){
+      const x=sviluppo(r,k);if(x.stato!=='ok')continue;
+      let prec=0;const passo=s=>{let m=minuti(s)+Math.floor(prec/1440)*1440;if(m<prec)m+=1440;return prec=m};
+      x.t[2].forEach((p,i)=>{
+        const a=new Date(d),z=new Date(d);a.setMinutes(passo(p[1])-60);z.setMinutes(passo(p[4]));
+        const [l,v]=p[0].split('/');
+        if(v&&ora>=a&&ora<=z)o.push({k,chiave:prefisso(r)+'-'+i,linea:noZero(l),vett:+v});
+      });
+    }
+  }
+  return o;
+}
+const vettDi=m=>m[6]?+m[6].split('-').pop():0;
+// macchinina vista davanti, con la freccia che gira intorno (gradi dal nord)
+const iconaMezzo=(cls,gradi)=>`<svg class="mz${cls}" viewBox="0 0 44 44" aria-hidden="true">${gradi===null?'':`<path transform="rotate(${+gradi} 22 22)" d="M22 -4 32 11.500H12Z" fill="var(--f)" stroke="var(--s)" stroke-width="1.5" stroke-linejoin="round"/>`}
+  <circle cx="22" cy="22" r="13" fill="var(--f)" stroke="var(--s)" stroke-width="2"/>
+  <path fill="currentColor" fill-rule="evenodd" d="M16.8 15.6Q17.2 14.5 18.4 14.5H25.6Q26.800 14.5 27.2 15.6L28.700 20Q30 20.600 30 22V27.500Q30 28.500 29 28.500H28Q27 28.500 27 27.500V26.500H17V27.500Q17 28.500 16 28.500H15Q14 28.500 14 27.500V22Q14 20.600 15.300 20ZM18.400 16.300 17.300 19.700H26.700L25.600 16.300ZM17 21.700A1.300 1.300 0 1 0 17 24.300 1.300 1.300 0 1 0 17 21.700ZM27 21.700A1.300 1.300 0 1 0 27 24.300 1.300 1.300 0 1 0 27 21.700Z"/></svg>`;
+// da fermo il mezzo non dice dove punta: si usa il percorso della linea nel suo verso, se è lì vicino
+const tracce=new Map();
+function direzione(m){
+  const [,l,la,lo,gradi,,,verso]=m;if(gradi)return gradi;
+  const k=l+'|'+verso;
+  if(!tracce.has(k))tracce.set(k,(percorsi.linee[l]?.v||[]).filter(v=>v[0]===verso).map(v=>decodifica(v[3])));
+  const c=Math.cos(la*Math.PI/180);let min=200/111320,g=null;       // al massimo 200 metri
+  for(const t of tracce.get(k))for(let i=1;i<t.length;i++){
+    const ax=(t[i-1][1]-lo)*c,ay=t[i-1][0]-la,dx=(t[i][1]-t[i-1][1])*c,dy=t[i][0]-t[i-1][0],q=dx*dx+dy*dy;if(!q)continue;
+    const u=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/q)),d=Math.hypot(ax+u*dx,ay+u*dy);
+    if(d<min){min=d;g=Math.round(Math.atan2(dx,dy)*180/Math.PI+360)%360}
+  }
+  return g;
+}
+// turno previsto adesso su una vettura, dal PDF degli orari: nel PDF ogni vettura ha un solo turno per volta
+let indice=null,indiceDi=null;
+const GIORNI={DOM:/FEST/,LUN:/^LUN/,MAR:/^MAR|^LUN - VEN/,MER:/^MER|^LUN - VEN/,GIO:/^GIO|^LUN - VEN/,VEN:/^VEN|^LUN - VEN/,SAB:/^SAB/};
+function festivo(d){
+  if(!d.getDay()||/^(1-1|6-1|25-4|1-5|2-6|24-6|15-8|1-11|8-12|25-12|26-12)$/.test(d.getDate()+'-'+(d.getMonth()+1)))return true;
+  const a=d.getFullYear(),b=a%19,c=Math.floor(a/100),e=(c-Math.floor(c/4)-Math.floor((8*c+13)/25)+19*b+15)%30,   // lunedì dell'Angelo
+    h=e-Math.floor(e/28)*(1-Math.floor(29/(e+1))*Math.floor((21-b)/11)),j=(a+Math.floor(a/4)+h+2-c+Math.floor(c/4))%7,l=h-j,me=3+Math.floor((l+40)/44);
+  return new Date(a,me-1,l+28-31*Math.floor(me/4)+1).toDateString()===d.toDateString();
+}
+function turnoDi(m,quando=new Date()){
+  if(!m[6])return '';
+  if(indiceDi!==orari){
+    indiceDi=orari;indice=orari.map(set=>{const o=new Map();
+      for(const k in set){const [,tipo,,,turno]=k.split('|');let prec=0;const passo=x=>{while(x<prec)x+=1440;return prec=x};
+        for(const p of set[k][2]){const a=passo(minuti(p[1])),b=passo(minuti(p[4])),[l,v]=p[0].replace(/\s/g,'').split('/');if(!v)continue;
+          const c=noZero(l)+'-'+ +v;o.has(c)||o.set(c,[]);o.get(c).push({tipo,turno,a,b})}}
+      return o});
+  }
+  const i=m[6].lastIndexOf('-'),c=noZero(m[6].slice(0,i))+'-'+ +m[6].slice(i+1);
+  for(const set of indice)for(const g of [0,1]){          // g=1: turni di ieri che finiscono dopo mezzanotte
+    const d=new Date(quando.getFullYear(),quando.getMonth(),quando.getDate()-g),t=quando.getHours()*60+quando.getMinutes()+g*1440;
+    const x=(set.get(c)||[]).filter(x=>GIORNI[festivo(d)?'DOM':DOW[d.getDay()]].test(x.tipo)&&t>=x.a&&t<x.b);
+    if(x.length)return (x.find(y=>!/ - /.test(y.tipo))||x[0]).turno;     // la tabella di un giorno preciso vale più di LUN - VEN
+  }
+  return '';
+}
+function disegnaMezzi(){
+  const p=$('mvivo');p.hidden=!MEZZI;if(!MEZZI||!mappa||!mSel.l)return;
+  const ora=Date.now()/1000,mie=mieVetture().filter(v=>v.linea===mSel.l);
+  // oltre 20 minuti senza segnale la posizione non vale più
+  const qui=(vivi?.mezzi||[]).filter(m=>m[1]===mSel.l&&ora-m[5]<1200),visti=new Set();
+  for(const m of qui){
+    const [mat,,la,lo,,t,,verso]=m,mia=mie.find(v=>v.vett===vettDi(m));visti.add(mat);
+    const html=iconaMezzo((mia?' mio':verso!==mSel.d?' altra':'')+(ora-t>180?' vecchio':''),direzione(m));
+    let s=segni.get(mat);
+    if(!s){s=L.marker([la,lo],{icon:L.divIcon({className:'',iconSize:[44,44],html}),title:'Mezzo '+mat,alt:'Mezzo '+mat,zIndexOffset:500}).addTo(mappa).bindPopup('');segni.set(mat,s)}
+    else{s.setLatLng([la,lo]);s.getElement().innerHTML=html}   // setIcon chiuderebbe il riquadro aperto
+    s.setZIndexOffset(mia?900:500);s.setPopupContent(infoMezzo(m,mia));
+  }
+  for(const [mat,s] of segni)if(!visti.has(mat)){s.remove();segni.delete(mat)}
+  const quando=vivi?.ora?new Date(vivi.ora*1000).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):'';
+  p.textContent=!vivi?(vivoErr?vivoErr+': riprovo tra poco.':'Cerco i mezzi…'):
+    (qui.length?`${qui.length} ${qui.length===1?'mezzo':'mezzi'} sulla linea`:'Nessun mezzo sulla linea adesso')+(vivoErr?` · ${vivoErr}, dati delle ${quando}`:` · ore ${quando}`);
+}
+function infoMezzo(m,mia){
+  const [mat,linea,,,,t,,verso]=m,s=Math.max(0,Math.round(Date.now()/1000-t)),q=percorsi.linee[linea],v=q?.v.find(v=>v[0]===verso);
+  const meta=v?percorsi.fermate[v[4].at(-1)][1].replace(/ CAP$/,''):'',gia=mia&&diario[mia.k]?.vett?.[mia.chiave]===mat;
+  const vett=vettDi(m),tu=turnoDi(m);
+  return `<b class="mzt">${vett?(tu?`Turno ${esc(tu)} · `:'')+`Vettura ${vett}`:'Vettura non comunicata'}</b><small>${vett&&!tu?(orari.length?'Turno non presente nel tuo PDF degli orari<br>':'Per vedere il turno carica il PDF degli orari<br>'):''}Matricola ${esc(mat)}${vett?` · (${verso?'A':'R'}) verso ${esc(meta)}`:''}<br>Posizione di ${s<90?s+' secondi':Math.round(s/60)+' minuti'} fa</small>`+
+    (mia?gia?'<small><b>È la matricola segnata nel tuo turno</b></small>':`<button type="button" data-mat="${esc(mat)}" data-k="${mia.k}" data-ch="${esc(mia.chiave)}">È la mia vettura: salva ${esc(mat)}</button>`:'');
+}
+$('mbox').addEventListener('click',e=>{const b=e.target.closest('[data-mat]');if(!b)return;e.stopImmediatePropagation();
+  const d=diario[b.dataset.k]??={};(d.vett??={})[b.dataset.ch]=b.dataset.mat;
+  if(salvaDiario()){render();disegnaMezzi();msg(`Matricola ${b.dataset.mat} salvata nel turno del ${fmt(b.dataset.k)}.`)}});
+$('mapbtn').addEventListener('click',e=>{const b=e.target.closest('[data-mappa]');if(b)apriMappa(b.dataset.mappa)});
+$('mlinea').onchange=e=>mostraLinea(e.target.value);
+$('mvar').onchange=e=>{mSel.i=+e.target.value;disegna()};
+$('mdir').onclick=e=>{const b=e.target.closest('[data-d]');if(b){mSel.d=+b.dataset.d;mSel.i=0;disegna()}};
+$('mchiudi').onclick=indietro;
+addEventListener('popstate',e=>{tornando=false;chiudiMappa();mostraSch(e.state?.sch||'')});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&(sch||!$('mappa').hidden))indietro()});
+
+// ---- copia di sicurezza ----
+$('copia').onclick=async()=>{
+  const f=new File([JSON.stringify({app:'turni',v:1,days,mods,legend,diario})],`turni-copia-${today}.json`,{type:'application/json'});
+  if(navigator.canShare?.({files:[f]})&&/iPhone|iPad|Android/.test(navigator.userAgent)){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);
+};
+$('ripr').onclick=()=>$('ripfile').click();
+$('ripfile').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    const o=JSON.parse(await f.text()),ogg=x=>x&&typeof x==='object'&&!Array.isArray(x),G=/^\d{4}-\d\d-\d\d$/,H=/^\d{4}$/;
+    if(o.app!=='turni'||![o.days,o.mods,o.legend,o.diario].every(ogg))throw 0;
+    for(const k in o.days)if(G.test(k)&&Array.isArray(o.days[k]))days[k]=o.days[k].map(String);
+    for(const k in o.mods)if(G.test(k)&&!parseSms(o.mods[k]).error)mods[k]=String(o.mods[k]);
+    for(const k in o.legend)legend[k]=String(o.legend[k]);
+    for(const k in o.diario)if(G.test(k)&&ogg(o.diario[k])){const d=o.diario[k];diario[k]={stato:/^(lavorato|malattia)$/.test(d.stato)?d.stato:'',vett:ogg(d.vett)?d.vett:{},str:(Array.isArray(d.str)?d.str:[]).filter(p=>p&&H.test(p.ini)&&H.test(p.fin)&&(!p.lung||H.test(p.lung)))}}
+    saveLocal();salvaDiario();chiudiStr();render();msg('Copia ripristinata.');
+  }catch{msg('Questo file non è una copia dei turni.',true)}
+});
+
 // ---- installazione, uso senza rete, cambio di giorno ----
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 navigator.storage?.persist?.().catch(()=>{});
-function checkDay(){const n=keyOf(new Date());if(n!==today){const was=sel===today;today=n;if(was)sel=n;render()}}
+function checkDay(){const n=keyOf(new Date());if(n!==today){const was=sel===today;today=n;if(was&&$('strform').hidden)sel=n;render()}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDay()});
 addEventListener('pageshow',checkDay);setInterval(checkDay,60000);
 
-render();
+render();mostraSch(history.state?.sch||'');
 }
 </script>
 
