@@ -175,9 +175,42 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 .leaflet-popup-content{font:600 15px/1.35 Barlow,sans-serif}.mzt{font:700 20px/1.2 "Barlow Condensed",sans-serif}.leaflet-popup-content small{display:block;font-weight:500;color:#5b6168}
 .leaflet-bar a{width:44px!important;height:44px!important;line-height:44px!important}
 @media (prefers-color-scheme:dark){.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.85)}}
+/* auguri delle feste: dal 24 dicembre 2026 al 1 gennaio 2027 */
+#auguri{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;align-content:center;gap:6px;padding:24px;background:radial-gradient(circle at 50% 35%,#1b2a5e,#0b1230 70%);color:#fff;text-align:center;cursor:pointer;transition:opacity .4s}
+#auguri[hidden]{display:none}
+#auguri.via{opacity:0;pointer-events:none}
+#auguri svg{width:min(62vw,260px);height:auto}
+#auguri h2{margin:10px 0 0;font:700 clamp(44px,13vw,64px)/1 "Barlow Condensed",sans-serif;letter-spacing:.5px}
+#auguri p{margin:0;font:600 clamp(22px,6.5vw,30px)/1.1 "Barlow Condensed",sans-serif;color:#ffd257}
+#auguri small{margin-top:18px;font-size:13px;color:#aab3d6}
+@media (prefers-reduced-motion:no-preference){#auguri .stella{animation:brilla 1.2s ease-in-out infinite alternate;transform-origin:100px 26px}#auguri .luce{animation:brilla 1s ease-in-out infinite alternate}#auguri .luce:nth-of-type(2n){animation-delay:.5s}}
+@keyframes brilla{from{opacity:.75;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
 </style>
 </head>
 <body>
+<div id="auguri" hidden role="dialog" aria-label="Buone feste da Carl8">
+  <svg viewBox="0 0 200 250" aria-hidden="true">
+    <g fill="#fff" opacity=".8"><circle cx="18" cy="30" r="2"/><circle cx="182" cy="52" r="2.5"/><circle cx="30" cy="120" r="1.8"/><circle cx="172" cy="140" r="2"/><circle cx="50" cy="60" r="1.5"/><circle cx="150" cy="20" r="1.6"/><circle cx="12" cy="190" r="2.2"/><circle cx="190" cy="200" r="1.7"/></g>
+    <ellipse cx="100" cy="236" rx="88" ry="12" fill="#e8eefc"/>
+    <rect x="88" y="200" width="24" height="32" rx="3" fill="#7a4a24"/>
+    <path d="M100 40 L150 100 L128 100 L170 150 L140 150 L184 204 L16 204 L60 150 L30 150 L72 100 L50 100 Z" fill="#1f8a5b"/>
+    <path d="M100 40 L150 100 L128 100 L170 150 L140 150 L184 204 L100 204 Z" fill="#17734b"/>
+    <path d="M66 96 Q100 116 136 92 M48 146 Q100 172 154 142 M34 198 Q100 222 168 194" fill="none" stroke="#ffd257" stroke-width="3" stroke-linecap="round"/>
+    <g><circle class="luce" cx="82" cy="104" r="6" fill="#ff5a1f"/><circle class="luce" cx="120" cy="100" r="5" fill="#ffd257"/><circle class="luce" cx="100" cy="126" r="5.5" fill="#5c9dff"/><circle class="luce" cx="64" cy="156" r="6" fill="#ffd257"/><circle class="luce" cx="140" cy="152" r="6" fill="#ff5a1f"/><circle class="luce" cx="104" cy="162" r="5" fill="#fff"/><circle class="luce" cx="48" cy="198" r="6" fill="#5c9dff"/><circle class="luce" cx="86" cy="190" r="5.5" fill="#ff5a1f"/><circle class="luce" cx="128" cy="196" r="6" fill="#ffd257"/><circle class="luce" cx="160" cy="192" r="5" fill="#fff"/></g>
+    <path class="stella" d="M100 10 L106.5 23 L121 25 L110.5 35 L113 49.5 L100 42.5 L87 49.5 L89.5 35 L79 25 L93.5 23 Z" fill="#ffd257"/>
+  </svg>
+  <h2>Buone feste</h2>
+  <p>da Carl8</p>
+  <small>Tocca per continuare</small>
+</div>
+<script>
+{const a=document.getElementById('auguri'),d=new Date(),k=d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate();
+ if(k>=20261224&&k<=20270101){
+  a.hidden=false;
+  const chiudi=()=>{if(a.classList.contains('via'))return;a.classList.add('via');setTimeout(()=>a.remove(),450);removeEventListener('keydown',chiudi)};
+  a.addEventListener('pointerdown',chiudi);addEventListener('keydown',chiudi);setTimeout(chiudi,2000);
+ }else a.remove()}
+</script>
 <div class="wrap">
   <header id="testa">
     <div><h1>I miei turni</h1><div class="period" id="period"></div></div>
