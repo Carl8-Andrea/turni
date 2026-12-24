@@ -187,7 +187,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
   <main id="pgiorno">
   <section id="hero" class="hero" aria-live="polite"></section>
   <form id="smsbox" hidden>
-    <label for="sms">Incolla qui il testo dell'SMS</label>
+    <label for="sms">Incolla qui il testo dell'SMS, oppure scrivi RP se è un giorno di riposo</label>
     <textarea id="sms" rows="3" placeholder="05.12.2026 N B 04N 403 GE 0534 CAIO A 1224 GERB 0650" autocomplete="off" autocapitalize="characters" spellcheck="false"></textarea>
     <div id="smsprev" aria-live="polite"></div>
     <div class="row"><button class="pri" id="smssave" type="submit" disabled>Salva</button><button type="button" id="smscancel">Annulla</button></div>
@@ -276,11 +276,23 @@ const locName=(l,d)=>l+(d?' ('+d+')':'');
 const GMAP={B:'Bus'},STAB={GE:'Gerbido'};
 
 // ---- testo SMS: 05.12.2026 N B 04N 403 GE 2934 CAIO A 2624 GERB 0650 ----
-function parseSms(text){
+// riposo: «RP» o «RIPOSO», con o senza data davanti (senza data vale per il giorno aperto)
+const RIPOSO=/^(RP|RIPOSO)$/;
+const testoData=k=>{const[y,m,d]=k.split('-');return d+'.'+m+'.'+y};
+function parseSms(text,giorno){
   const t=String(text||'').toUpperCase().trim().split(/\s+/).filter(Boolean);
   if(!t.length) return {error:''};
   const m=/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})$/.exec(t[0]);
-  if(!m) return {error:'La prima parte deve essere la data, per esempio 05.12.2026.'};
+  const dopo=m?t.slice(1):t, rp=dopo[0]==='N'?dopo.slice(1):dopo;
+  if(rp.length===1&&RIPOSO.test(rp[0])){
+    let key=giorno;
+    if(m){const y=m[3].length===2?'20'+m[3]:m[3];key=y+'-'+pad(m[2])+'-'+pad(m[1])}
+    if(!key) return {error:'Scrivi la data prima di RP, per esempio 23.12.2026 RP.'};
+    const dd=fromKey(key);
+    if(isNaN(dd)||keyOf(dd)!==key) return {error:'La data non è valida.'};
+    return {key,kind:'abs',code:'RP',mod:true,tipo:'N',dow:DOW[dd.getDay()],text:testoData(key)+' RP'};
+  }
+  if(!m) return {error:'La prima parte deve essere la data, per esempio 05.12.2026. Per un giorno di riposo basta scrivere RP.'};
   const y=m[3].length===2?'20'+m[3]:m[3], key=y+'-'+pad(m[2])+'-'+pad(m[1]);
   const dd=fromKey(key);
   if(isNaN(dd)||keyOf(dd)!==key) return {error:'La data non è valida.'};
@@ -358,7 +370,7 @@ function heroHTML(k){
       <dl class="facts"><div><dt>${f1[0]}</dt><dd>${esc(f1[1])}</dd></div><div><dt>Gestione</dt><dd>${esc(GMAP[r.g]||r.g||'–')}</dd></div><div><dt>Stabilimento</dt><dd>${esc(STAB[r.stab]||r.stab||'–')}</dd></div></dl>${modTag}`];
   }
   if(r.kind==='ris') return ['ris',nav+`<div class="sign"><div class="route">RIS</div><div><div class="big">Riserva</div><div class="sub">${r.ball?'C.Ball. '+esc(r.ball):''}</div></div></div>`];
-  if(r.kind==='abs') return ['rest',nav+`<div class="sign"><div class="route">${esc(r.code)}</div><div><div class="big">${esc(labelFor(r.code)||r.code)}</div><div class="sub">${legend[r.code]?'Nessun servizio':'Sigla senza descrizione: aggiungila nella legenda in fondo'}</div></div></div>`];
+  if(r.kind==='abs') return ['rest',nav+`<div class="sign"><div class="route">${esc(r.code)}</div><div><div class="big">${esc(labelFor(r.code)||r.code)}</div><div class="sub">${legend[r.code]?'Nessun servizio':'Sigla senza descrizione: aggiungila nella legenda in fondo'}</div></div></div>`+(r.mod?`<div class="modtag"><span>Segnato da SMS</span><button type="button" id="undo">${days[k]?'Ripristina turno originale':'Elimina riposo'}</button></div>`:'')];
   return ['none',nav+`<div class="sign"><div class="big" style="font-size:32px">Riga vuota</div></div>`];
 }
 
@@ -620,11 +632,12 @@ let parsed=null;
 $('hero').addEventListener('click',e=>{if(e.target.id!=='smsopen')return;box.hidden=false;render();ta.focus();showSms()});
 $('smscancel').onclick=()=>{ta.value='';box.hidden=true;render();showSms()};
 function showSms(){
-  parsed=parseSms(ta.value);
+  parsed=parseSms(ta.value,sel);
   $('smssave').disabled=!!parsed.error||!ta.value.trim();
   prev.className=parsed.error?'err':'';
   if(parsed.error||!ta.value.trim()){prev.textContent=parsed.error||'';return}
   const r=parsed,d=fromKey(r.key);
+  if(r.kind==='abs'){prev.innerHTML=`<b>${DOWL[r.dow]} ${d.getDate()} ${MESI[d.getMonth()]} ${d.getFullYear()}</b><br>Riposo${mods[r.key]?'<br>Sostituisce la modifica già salvata per questo giorno.':days[r.key]?'<br>Sostituisce il turno del PDF per questo giorno.':''}`;return}
   prev.innerHTML=`<b>${DOWL[r.dow]} ${d.getDate()} ${MESI[d.getMonth()]} ${d.getFullYear()}</b>${r.tipo==='S'?' <span class="str">STRAORDINARIO</span>':' · normale'}<br>
     Linea <b>${esc(r.linea)}</b> · turno ${esc(r.turno)} · ${esc(STAB[r.stab]||r.stab)}<br>
     ${hm(r.ini)}${plus1(r.ini)?' (+1)':''} ${esc(locName(r.loc1,r.dir1))} → ${hm(r.fin)}${plus1(r.fin)?' (+1)':''} ${esc(locName(r.loc2,r.dir2))} · durata ${esc(dur(r.lung))}
@@ -638,10 +651,11 @@ box.addEventListener('submit',async e=>{
   chiudiStr();sel=k;
   ta.value='';box.hidden=true;prev.textContent='';
   render();window.scrollTo({top:0,behavior:'smooth'});
-  msg(extra?`Straordinario aggiunto al ${fmt(k)}.`:`Turno del ${fmt(k)} modificato.`);
+  msg(extra?`Straordinario aggiunto al ${fmt(k)}.`:parsed.kind==='abs'?`Riposo segnato il ${fmt(k)}.`:`Turno del ${fmt(k)} modificato.`);
 });
 async function removeMod(k){
-  delete mods[k];saveLocal();render();msg(days[k]?`Ripristinato il turno originale del ${fmt(k)}.`:`Modifica del ${fmt(k)} eliminata.`);
+  const rp=parseSms(mods[k]).kind==='abs';
+  delete mods[k];saveLocal();render();msg(days[k]?`Ripristinato il turno originale del ${fmt(k)}.`:rp?`Riposo del ${fmt(k)} eliminato.`:`Modifica del ${fmt(k)} eliminata.`);
 }
 
 // ---- straordinario a mano ----
