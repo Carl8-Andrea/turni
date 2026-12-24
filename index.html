@@ -45,6 +45,7 @@ h1{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:0}
 .hero .route.big-r{min-width:132px;height:144px;font-size:84px;border-radius:20px;text-align:center}
 .route .tn{display:block;font:700 22px/1 "Barlow Condensed",sans-serif;color:#333;margin-top:2px}
 .hero.rest .route,.hero.ris .route{font-size:40px}
+.hero.rest .route.lunga{font-size:26px}
 .big{font:700 clamp(30px,9vw,44px)/1 "Barlow Condensed",sans-serif;letter-spacing:.5px}
 .big .p1{font-size:18px;vertical-align:super;opacity:.85}
 .sub{font-size:15px;opacity:.9;margin-top:4px}
@@ -71,7 +72,7 @@ li.sel button{outline:2px solid var(--or);outline-offset:-2px;border-radius:10px
 li.past button{opacity:.5}
 .d{font:700 22px/1 "Barlow Condensed",sans-serif}.d small{display:block;font:500 12px/1.2 Barlow,sans-serif;color:var(--soft)}
 .chip{display:grid;place-items:center;height:36px;border-radius:8px;background:var(--or);color:#fff;font:700 20px/1 "Barlow Condensed",sans-serif}
-.chip.rest{background:var(--rest);font-size:15px}.chip.ris{background:var(--ris);font-size:15px}.chip.none{background:var(--line);color:var(--soft)}
+.chip.rest{background:var(--rest);font-size:15px}.chip.lunga{font-size:11px}.chip.ris{background:var(--ris);font-size:15px}.chip.none{background:var(--line);color:var(--soft)}
 .t{font-weight:600}.t small{display:block;font-weight:400;color:var(--soft);font-size:13px}
 .dur{font-size:13px;color:var(--soft);text-align:right}
 .todaymark{color:var(--or);font-weight:700}
@@ -187,7 +188,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
   <main id="pgiorno">
   <section id="hero" class="hero" aria-live="polite"></section>
   <form id="smsbox" hidden>
-    <label for="sms">Incolla qui il testo dell'SMS, oppure scrivi RP se è un giorno di riposo</label>
+    <label for="sms">Incolla qui il testo dell'SMS, oppure scrivi una sigla: RP, MP, TA, SL, GM, CONGEDO, 104, PS</label>
     <textarea id="sms" rows="3" placeholder="05.12.2026 N B 04N 403 GE 0534 CAIO A 1224 GERB 0650" autocomplete="off" autocapitalize="characters" spellcheck="false"></textarea>
     <div id="smsprev" aria-live="polite"></div>
     <div class="row"><button class="pri" id="smssave" type="submit" disabled>Salva</button><button type="button" id="smscancel">Annulla</button></div>
@@ -239,7 +240,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 const DOW=['DOM','LUN','MAR','MER','GIO','VEN','SAB'];
 const DOWL={LUN:'Lunedì',MAR:'Martedì',MER:'Mercoledì',GIO:'Giovedì',VEN:'Venerdì',SAB:'Sabato',DOM:'Domenica'};
 const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
-const DEFLEG={RP:'Riposo',RIS:'Riserva',SL:'',MP:'',TA:''};
+const DEFLEG={RP:'Riposo',RIS:'Riserva',MP:'Mancata prestazione',TA:'Tempi accessori',SL:'Sospensione lavoro',GM:'GM',CONGEDO:'Congedo','104':'Legge 104',PS:'Permesso sindacale'};
 
 
 
@@ -276,23 +277,24 @@ const locName=(l,d)=>l+(d?' ('+d+')':'');
 const GMAP={B:'Bus'},STAB={GE:'Gerbido'};
 
 // ---- testo SMS: 05.12.2026 N B 04N 403 GE 2934 CAIO A 2624 GERB 0650 ----
-// riposo: «RP» o «RIPOSO», con o senza data davanti (senza data vale per il giorno aperto)
-const RIPOSO=/^(RP|RIPOSO)$/;
+// giorno senza servizio: una sigla (RP, MP, TA…), con o senza data davanti (senza data vale per il giorno aperto)
+const SIGLE_SMS={RP:'RP',RIPOSO:'RP',MP:'MP',TA:'TA',SL:'SL',GM:'GM',CONGEDO:'CONGEDO','104':'104',PS:'PS'};
 const testoData=k=>{const[y,m,d]=k.split('-');return d+'.'+m+'.'+y};
 function parseSms(text,giorno){
   const t=String(text||'').toUpperCase().trim().split(/\s+/).filter(Boolean);
   if(!t.length) return {error:''};
   const m=/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})$/.exec(t[0]);
   const dopo=m?t.slice(1):t, rp=dopo[0]==='N'?dopo.slice(1):dopo;
-  if(rp.length===1&&RIPOSO.test(rp[0])){
+  if(rp.length===1&&SIGLE_SMS[rp[0]]){
+    const code=SIGLE_SMS[rp[0]];
     let key=giorno;
     if(m){const y=m[3].length===2?'20'+m[3]:m[3];key=y+'-'+pad(m[2])+'-'+pad(m[1])}
-    if(!key) return {error:'Scrivi la data prima di RP, per esempio 23.12.2026 RP.'};
+    if(!key) return {error:`Scrivi la data prima di ${code}, per esempio 23.12.2026 ${code}.`};
     const dd=fromKey(key);
     if(isNaN(dd)||keyOf(dd)!==key) return {error:'La data non è valida.'};
-    return {key,kind:'abs',code:'RP',mod:true,tipo:'N',dow:DOW[dd.getDay()],text:testoData(key)+' RP'};
+    return {key,kind:'abs',code,mod:true,tipo:'N',dow:DOW[dd.getDay()],text:testoData(key)+' '+code};
   }
-  if(!m) return {error:'La prima parte deve essere la data, per esempio 05.12.2026. Per un giorno di riposo basta scrivere RP.'};
+  if(!m) return {error:'La prima parte deve essere la data, per esempio 05.12.2026. Per un giorno senza servizio basta scrivere la sigla, per esempio RP.'};
   const y=m[3].length===2?'20'+m[3]:m[3], key=y+'-'+pad(m[2])+'-'+pad(m[1]);
   const dd=fromKey(key);
   if(isNaN(dd)||keyOf(dd)!==key) return {error:'La data non è valida.'};
@@ -316,7 +318,7 @@ let days={};                         // chiave -> token
 let legend={...DEFLEG};
 let mods={};                         // chiave -> testo SMS
 try{const s=JSON.parse(localStorage.getItem('turni.days')||'null');if(s)Object.assign(days,s)}catch{}
-try{const s=JSON.parse(localStorage.getItem('turni.legend')||'null');if(s)Object.assign(legend,s)}catch{}
+try{const s=JSON.parse(localStorage.getItem('turni.legend')||'null');if(s)for(const c in s)if(s[c])legend[c]=s[c]}catch{}
 try{const s=JSON.parse(localStorage.getItem('turni.mods')||'null');if(s)mods=s}catch{}
 const saveLocal=()=>{try{localStorage.setItem('turni.days',JSON.stringify(days));localStorage.setItem('turni.legend',JSON.stringify(legend));localStorage.setItem('turni.mods',JSON.stringify(mods))}catch{}};
 const baseOf=k=>{if(mods[k]){const r=parseSms(mods[k]);if(!r.error)return r}return days[k]?parseRow(days[k]):null};
@@ -370,7 +372,7 @@ function heroHTML(k){
       <dl class="facts"><div><dt>${f1[0]}</dt><dd>${esc(f1[1])}</dd></div><div><dt>Gestione</dt><dd>${esc(GMAP[r.g]||r.g||'–')}</dd></div><div><dt>Stabilimento</dt><dd>${esc(STAB[r.stab]||r.stab||'–')}</dd></div></dl>${modTag}`];
   }
   if(r.kind==='ris') return ['ris',nav+`<div class="sign"><div class="route">RIS</div><div><div class="big">Riserva</div><div class="sub">${r.ball?'C.Ball. '+esc(r.ball):''}</div></div></div>`];
-  if(r.kind==='abs') return ['rest',nav+`<div class="sign"><div class="route">${esc(r.code)}</div><div><div class="big">${esc(labelFor(r.code)||r.code)}</div><div class="sub">${legend[r.code]?'Nessun servizio':'Sigla senza descrizione: aggiungila nella legenda in fondo'}</div></div></div>`+(r.mod?`<div class="modtag"><span>Segnato da SMS</span><button type="button" id="undo">${days[k]?'Ripristina turno originale':'Elimina riposo'}</button></div>`:'')];
+  if(r.kind==='abs') return ['rest',nav+`<div class="sign"><div class="route${r.code.length>4?' lunga':''}">${esc(r.code)}</div><div><div class="big">${esc(labelFor(r.code)||r.code)}</div><div class="sub">${legend[r.code]?'Nessun servizio':'Sigla senza descrizione: aggiungila nella legenda in fondo'}</div></div></div>`+(r.mod?`<div class="modtag"><span>Segnato da SMS</span><button type="button" id="undo">${days[k]?'Ripristina turno originale':r.code==='RP'?'Elimina riposo':'Elimina'}</button></div>`:'')];
   return ['none',nav+`<div class="sign"><div class="big" style="font-size:32px">Riga vuota</div></div>`];
 }
 
@@ -493,7 +495,7 @@ function chip(r){
   if(!r) return ['none','–'];
   if(r.kind==='srv') return ['',r.linea];
   if(r.kind==='ris') return ['ris','RIS'];
-  if(r.kind==='abs') return ['rest',r.code];
+  if(r.kind==='abs') return [r.code.length>4?'rest lunga':'rest',r.code];
   return ['none','–'];
 }
 function desc(r){
@@ -566,7 +568,7 @@ $('indietro').onclick=indietro;
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||!$('mappa').hidden||sch)return;if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)});
 
 function renderLegend(){
-  const codes=new Set(Object.keys(DEFLEG));
+  const codes=new Set(['RP','RIS','MP','TA','SL','GM','CONGEDO','104','PS',...Object.keys(DEFLEG)]);  // ordine fisso: le chiavi numeriche andrebbero prime
   for(const k in days){const r=parseRow(days[k]);if(r.kind==='abs')codes.add(r.code)}
   const box=$('legend');
   const have=[...box.querySelectorAll('input')].map(i=>i.dataset.c).join();
@@ -637,7 +639,7 @@ function showSms(){
   prev.className=parsed.error?'err':'';
   if(parsed.error||!ta.value.trim()){prev.textContent=parsed.error||'';return}
   const r=parsed,d=fromKey(r.key);
-  if(r.kind==='abs'){prev.innerHTML=`<b>${DOWL[r.dow]} ${d.getDate()} ${MESI[d.getMonth()]} ${d.getFullYear()}</b><br>Riposo${mods[r.key]?'<br>Sostituisce la modifica già salvata per questo giorno.':days[r.key]?'<br>Sostituisce il turno del PDF per questo giorno.':''}`;return}
+  if(r.kind==='abs'){prev.innerHTML=`<b>${DOWL[r.dow]} ${d.getDate()} ${MESI[d.getMonth()]} ${d.getFullYear()}</b><br>${esc(r.code)} · ${esc(labelFor(r.code))}${mods[r.key]?'<br>Sostituisce la modifica già salvata per questo giorno.':days[r.key]?'<br>Sostituisce il turno del PDF per questo giorno.':''}`;return}
   prev.innerHTML=`<b>${DOWL[r.dow]} ${d.getDate()} ${MESI[d.getMonth()]} ${d.getFullYear()}</b>${r.tipo==='S'?' <span class="str">STRAORDINARIO</span>':' · normale'}<br>
     Linea <b>${esc(r.linea)}</b> · turno ${esc(r.turno)} · ${esc(STAB[r.stab]||r.stab)}<br>
     ${hm(r.ini)}${plus1(r.ini)?' (+1)':''} ${esc(locName(r.loc1,r.dir1))} → ${hm(r.fin)}${plus1(r.fin)?' (+1)':''} ${esc(locName(r.loc2,r.dir2))} · durata ${esc(dur(r.lung))}
@@ -651,11 +653,11 @@ box.addEventListener('submit',async e=>{
   chiudiStr();sel=k;
   ta.value='';box.hidden=true;prev.textContent='';
   render();window.scrollTo({top:0,behavior:'smooth'});
-  msg(extra?`Straordinario aggiunto al ${fmt(k)}.`:parsed.kind==='abs'?`Riposo segnato il ${fmt(k)}.`:`Turno del ${fmt(k)} modificato.`);
+  msg(extra?`Straordinario aggiunto al ${fmt(k)}.`:parsed.kind==='abs'?`Segnato ${parsed.code} (${labelFor(parsed.code)}) il ${fmt(k)}.`:`Turno del ${fmt(k)} modificato.`);
 });
 async function removeMod(k){
-  const rp=parseSms(mods[k]).kind==='abs';
-  delete mods[k];saveLocal();render();msg(days[k]?`Ripristinato il turno originale del ${fmt(k)}.`:rp?`Riposo del ${fmt(k)} eliminato.`:`Modifica del ${fmt(k)} eliminata.`);
+  const x=parseSms(mods[k]),sg=x.kind==='abs'?x.code:'';
+  delete mods[k];saveLocal();render();msg(days[k]?`Ripristinato il turno originale del ${fmt(k)}.`:sg?`${sg} del ${fmt(k)} eliminato.`:`Modifica del ${fmt(k)} eliminata.`);
 }
 
 // ---- straordinario a mano ----
